@@ -1,3 +1,5 @@
+package Model;
+
 public class Prestador extends Contratante {
 
     private Integer idContratante;
