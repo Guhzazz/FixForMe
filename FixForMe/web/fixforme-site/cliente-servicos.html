@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meus serviços · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO (telas do contratante)
+      - Menu principal com 4 itens. O contratante também vê o botão "Tornar-se prestador".
+      - Nas telas do prestador o cabeçalho é outro (veja o comentário de topbar_alternado):
+        um menu único que alterna entre "Prestação" e "Contratar".
+      - Clicar na foto de perfil abre a conta: o contratante vai para "Meu perfil" e o prestador para o "Perfil público".
+      - O logo é provisório (img/logo.svg). Para usar o original do Figma, troque o arquivo em img/.
+    -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <a href="cliente-inicio.html">
+            <span class="ic i-search ic-18" aria-hidden="true"></span><span>Buscar prestadores</span>
+          </a>
+          <a href="cliente-servicos.html" class="on">
+            <span class="ic i-list ic-18" aria-hidden="true"></span><span>Meus serviços</span>
+          </a>
+          <a href="mensagens-cliente.html">
+            <span class="ic i-msg ic-18" aria-hidden="true"></span><span>Mensagens</span>
+          </a>
+          <a href="cliente-perfil.html">
+            <span class="ic i-user ic-18" aria-hidden="true"></span><span>Meu perfil</span>
+          </a>
+        </nav>
+        <div class="top-right">
+          <a class="btn sm verde" href="tornar-se-prestador.html">Tornar-se prestador</a>
+          <a class="iconbtn" href="notificacoes-cliente.html" aria-label="Notificações">
+            <span class="ic i-bell" aria-hidden="true"></span><span class="dot"></span>
+          </a>
+          <a href="cliente-perfil.html" aria-label="Meu perfil">
+            <span class="avatar  ph5" aria-hidden="true">JD</span>
+          </a>
+          <a class="sair" href="login.html">Sair</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <div>
+          <h1>
+            Meus serviços
+            <details class="help">
+              <summary aria-label="Ajuda">?</summary>
+              <div class="help-pop">
+                Aqui ficam os serviços que você contratou. Serviços cancelados saem do histórico.
+              </div>
+            </details>
+          </h1>
+          <p class="muted">Acompanhe os serviços que você contratou.</p>
+        </div>
+        <a class="btn" href="cliente-inicio.html">Buscar prestador</a>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="cs" id="cs-0" checked><input type="radio" name="cs" id="cs-1">
+        <div class="seg"><label for="cs-0">Em andamento</label><label for="cs-1">Finalizados</label></div>
+        <div class="panes">
+          <section class="pane">
+            <div class="painel">
+              <h3>Em andamento</h3>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph2 " role="img" aria-label="Foto de MS (provisória)">MS</div>
+                <div>
+                  <small>Michael Silva</small>
+                  <h3>Instalar um ventilador</h3>
+                  <div class="acoes">
+                    <a class="btn sm " href="mensagens-cliente.html">Conversar</a>
+                    <a class="btn sm " href="cliente-servico-detalhe.html#concluir">Concluir</a>
+                    <a class="btn sm " href="cliente-servico-detalhe.html#cancelar">Cancelar</a>
+                  </div>
+                </div>
+                <div class="lado">
+                  <span class="badge ">Em andamento</span>
+                  <a class="ver" href="cliente-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph1 " role="img" aria-label="Foto de LM (provisória)">LM</div>
+                <div>
+                  <small>Lucas Machado</small>
+                  <h3>Vazamento do cano da pia</h3>
+                  <div class="acoes">
+                    <a class="btn sm " href="mensagens-cliente.html">Conversar</a>
+                    <a class="btn sm " href="cliente-servico-detalhe.html#cancelar">Cancelar</a>
+                  </div>
+                </div>
+                <div class="lado">
+                  <span class="badge wait">Aguardando aceite</span>
+                  <a class="ver" href="cliente-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="pane">
+            <div class="painel">
+              <h3>Finalizados</h3>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph3 " role="img" aria-label="Foto de CS (provisória)">CS</div>
+                <div>
+                  <small>Cleber Santana</small>
+                  <h3>Pintura de parede</h3>
+                  <div class="acoes">
+                    <a class="btn sm " href="avaliar-prestador.html">Avaliar prestador</a>
+                  </div>
+                </div>
+                <div class="lado">
+                  <span class="badge ok">Finalizado</span>
+                  <a class="ver" href="cliente-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph6 " role="img" aria-label="Foto de ME (provisória)">ME</div>
+                <div>
+                  <small>Mario Enrike</small>
+                  <h3>Rebocar parede</h3>
+                  <div class="acoes"><span class="badge off">Avaliado</span></div>
+                </div>
+                <div class="lado">
+                  <span class="badge ok">Finalizado</span>
+                  <a class="ver" href="cliente-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div class="footer">FixForME · protótipo de telas web</div>
+  </body>
+</html>

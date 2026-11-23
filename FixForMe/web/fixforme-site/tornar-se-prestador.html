@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tornar-se prestador · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO (telas do contratante)
+      - Menu principal com 4 itens. O contratante também vê o botão "Tornar-se prestador".
+      - Nas telas do prestador o cabeçalho é outro (veja o comentário de topbar_alternado):
+        um menu único que alterna entre "Prestação" e "Contratar".
+      - Clicar na foto de perfil abre a conta: o contratante vai para "Meu perfil" e o prestador para o "Perfil público".
+      - O logo é provisório (img/logo.svg). Para usar o original do Figma, troque o arquivo em img/.
+    -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <a href="cliente-inicio.html">
+            <span class="ic i-search ic-18" aria-hidden="true"></span><span>Buscar prestadores</span>
+          </a>
+          <a href="cliente-servicos.html">
+            <span class="ic i-list ic-18" aria-hidden="true"></span><span>Meus serviços</span>
+          </a>
+          <a href="mensagens-cliente.html">
+            <span class="ic i-msg ic-18" aria-hidden="true"></span><span>Mensagens</span>
+          </a>
+          <a href="cliente-perfil.html" class="on">
+            <span class="ic i-user ic-18" aria-hidden="true"></span><span>Meu perfil</span>
+          </a>
+        </nav>
+        <div class="top-right">
+          <a class="btn sm verde" href="tornar-se-prestador.html">Tornar-se prestador</a>
+          <a class="iconbtn" href="notificacoes-cliente.html" aria-label="Notificações">
+            <span class="ic i-bell" aria-hidden="true"></span><span class="dot"></span>
+          </a>
+          <a href="cliente-perfil.html" aria-label="Meu perfil">
+            <span class="avatar  ph5" aria-hidden="true">JD</span>
+          </a>
+          <a class="sair" href="login.html">Sair</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap mid">
+      <a class="back" href="cliente-perfil.html">
+        <span class="ic i-back ic-18" aria-hidden="true"></span> Voltar
+      </a>
+      <div class="card">
+        <h1>Tornar-se prestador</h1>
+        <p class="muted">
+          Você continua com tudo o que já faz como contratante (buscar, contratar, conversar e avaliar) e
+          passa a poder receber pedidos.
+        </p>
+        <div class="info-box">
+          Seu nome, e-mail, telefone e senha são os mesmos da sua conta. Falta só informar os dados de
+          prestador.
+        </div>
+        <form action="prestador-pedidos.html">
+          <div class="upload">
+            <div class="photo ph6 foto-upload" role="img" aria-label="Foto de + (provisória)">+</div>
+            <div>
+              <p class="label">Foto de perfil</p>
+              <label class="btn sec sm">
+                <input type="file" accept="image/*" hidden>
+                <span class="ic i-upload ic-16" aria-hidden="true"></span> Escolher foto
+              </label>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="field">
+              <label for="cpf">CPF</label>
+              <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required pattern="[0-9.\-]{11,14}" inputmode="numeric">
+              <span class="hint">O CPF precisa ser único na plataforma.</span>
+            </div>
+            <div class="field">
+              <label for="nasc">Data de nascimento</label>
+              <input type="date" id="nasc" name="nasc" placeholder="" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="end">Endereço</label>
+            <input type="text" id="end" name="end" placeholder="Rua, número, cidade" required>
+          </div>
+          <div class="field">
+            <span class="label">Gênero</span>
+            <div class="seg opt">
+              <label><input type="radio" name="genero" value="Homem" checked><span>Homem</span></label>
+              <label><input type="radio" name="genero" value="Mulher"><span>Mulher</span></label>
+              <label><input type="radio" name="genero" value="Outro/Outra"><span>Outro/Outra</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Categorias de serviço que você presta</span>
+            <div class="chips">
+              <label class="chip">
+                <input type="checkbox" name="cat" value="Encanador"><span>Encanador</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="cat" value="Eletricista"><span>Eletricista</span>
+              </label>
+              <label class="chip"><input type="checkbox" name="cat" value="Pintor"><span>Pintor</span></label>
+              <label class="chip">
+                <input type="checkbox" name="cat" value="Pedreiro"><span>Pedreiro</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="cat" value="Marceneiro"><span>Marceneiro</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="cat" value="Diarista"><span>Diarista</span>
+              </label>
+              <label class="chip">
+                <input type="checkbox" name="cat" value="Jardineiro"><span>Jardineiro</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cidade">Cidade onde você trabalha</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Ex.: Maringá - PR" required list="cidades">
+            <span class="hint">Os clientes filtram os prestadores pela cidade do serviço.</span>
+          </div>
+          <label class="check">
+            <input type="checkbox" required> <span>Li e concordo com os <a href="#">Termos de Uso</a></span>
+          </label>
+          <button class="btn block mt-s" type="submit">Tornar-se prestador</button>
+        </form>
+      </div>
+      <datalist id="cidades">
+        <option value="Maringá - PR">
+          <option value="Sarandi - PR">
+            <option value="Paiçandu - PR">
+              <option value="Londrina - PR">
+                <option value="Curitiba - PR"></option>
+              </option>
+            </option>
+          </option>
+        </option>
+      </datalist>
+    </main>
+    <div class="footer">FixForME · protótipo de telas web</div>
+  </body>
+</html>

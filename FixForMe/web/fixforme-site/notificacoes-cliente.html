@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notificações · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO (telas do contratante)
+      - Menu principal com 4 itens. O contratante também vê o botão "Tornar-se prestador".
+      - Nas telas do prestador o cabeçalho é outro (veja o comentário de topbar_alternado):
+        um menu único que alterna entre "Prestação" e "Contratar".
+      - Clicar na foto de perfil abre a conta: o contratante vai para "Meu perfil" e o prestador para o "Perfil público".
+      - O logo é provisório (img/logo.svg). Para usar o original do Figma, troque o arquivo em img/.
+    -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <a href="cliente-inicio.html">
+            <span class="ic i-search ic-18" aria-hidden="true"></span><span>Buscar prestadores</span>
+          </a>
+          <a href="cliente-servicos.html">
+            <span class="ic i-list ic-18" aria-hidden="true"></span><span>Meus serviços</span>
+          </a>
+          <a href="mensagens-cliente.html">
+            <span class="ic i-msg ic-18" aria-hidden="true"></span><span>Mensagens</span>
+          </a>
+          <a href="cliente-perfil.html">
+            <span class="ic i-user ic-18" aria-hidden="true"></span><span>Meu perfil</span>
+          </a>
+        </nav>
+        <div class="top-right">
+          <a class="btn sm verde" href="tornar-se-prestador.html">Tornar-se prestador</a>
+          <a class="iconbtn" href="notificacoes-cliente.html" aria-label="Notificações">
+            <span class="ic i-bell" aria-hidden="true"></span><span class="dot"></span>
+          </a>
+          <a href="cliente-perfil.html" aria-label="Meu perfil">
+            <span class="avatar  ph5" aria-hidden="true">JD</span>
+          </a>
+          <a class="sair" href="login.html">Sair</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <h1>Notificações</h1>
+      </div>
+      <div class="card">
+        <a class="notif novo" href="mensagens-cliente.html">
+          <span class="ico"><span class="ic i-msg" aria-hidden="true"></span></span>
+          <div>
+            <div><b>Michael Silva</b> enviou uma mensagem em “Instalar um ventilador”</div>
+            <time>há 20 min</time>
+          </div>
+          <span class="pt"></span>
+        </a>
+        <a class="notif novo" href="cliente-servico-detalhe.html">
+          <span class="ico"><span class="ic i-check" aria-hidden="true"></span></span>
+          <div>
+            <div>
+              <b>Michael Silva</b> marcou “Instalar um ventilador” como concluído. Confirme para finalizar.
+            </div>
+            <time>há 2 h</time>
+          </div>
+          <span class="pt"></span>
+        </a>
+        <a class="notif" href="cliente-servicos.html">
+          <span class="ico"><span class="ic i-briefcase" aria-hidden="true"></span></span>
+          <div>
+            <div><b>Cleber Santana</b> aceitou o seu pedido “Pintura de parede”</div>
+            <time>ontem</time>
+          </div>
+        </a>
+        <a class="notif" href="avaliar-prestador.html">
+          <span class="ico"><span class="ic i-award" aria-hidden="true"></span></span>
+          <div>
+            <div>Avaliação liberada: avalie <b>Cleber Santana</b> pelo serviço “Pintura de parede”</div>
+            <time>há 3 dias</time>
+          </div>
+        </a>
+      </div>
+    </main>
+    <div class="footer">FixForME · protótipo de telas web</div>
+  </body>
+</html>

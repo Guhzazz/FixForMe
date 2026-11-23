@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <main class="auth">
+      <section class="auth-brand">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="72" height="72" alt=""><b>FixForME</b>
+        </a>
+        <h1>Encontre o profissional certo para resolver o seu problema</h1>
+        <p class="muted">
+          Busque prestadores, converse direto com eles e combine data, tempo e valor sem sair da plataforma.
+        </p>
+      </section>
+      <section class="auth-side">
+        <div class="card auth-card">
+          <h2>Entrar</h2>
+          <form action="cliente-inicio.html">
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="Insira seu e-mail cadastrado" required>
+            </div>
+            <div class="field">
+              <label for="senha">Senha</label>
+              <input type="password" id="senha" name="senha" placeholder="Insira a senha" required>
+            </div>
+            <p class="small"><a href="#">Esqueceu a senha?</a></p>
+            <button class="btn block" type="submit">Entrar</button>
+          </form>
+          <p class="small center mt">Não possui cadastro? <a href="cadastro.html">Criar conta</a></p>
+          <p class="small center muted">
+            Demonstração: <a href="cliente-inicio.html">entrar como cliente</a> ·
+            <a href="prestador-pedidos.html">entrar como prestador</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

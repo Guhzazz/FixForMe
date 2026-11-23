@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu perfil · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO (telas do contratante)
+      - Menu principal com 4 itens. O contratante também vê o botão "Tornar-se prestador".
+      - Nas telas do prestador o cabeçalho é outro (veja o comentário de topbar_alternado):
+        um menu único que alterna entre "Prestação" e "Contratar".
+      - Clicar na foto de perfil abre a conta: o contratante vai para "Meu perfil" e o prestador para o "Perfil público".
+      - O logo é provisório (img/logo.svg). Para usar o original do Figma, troque o arquivo em img/.
+    -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <a href="cliente-inicio.html">
+            <span class="ic i-search ic-18" aria-hidden="true"></span><span>Buscar prestadores</span>
+          </a>
+          <a href="cliente-servicos.html">
+            <span class="ic i-list ic-18" aria-hidden="true"></span><span>Meus serviços</span>
+          </a>
+          <a href="mensagens-cliente.html">
+            <span class="ic i-msg ic-18" aria-hidden="true"></span><span>Mensagens</span>
+          </a>
+          <a href="cliente-perfil.html" class="on">
+            <span class="ic i-user ic-18" aria-hidden="true"></span><span>Meu perfil</span>
+          </a>
+        </nav>
+        <div class="top-right">
+          <a class="btn sm verde" href="tornar-se-prestador.html">Tornar-se prestador</a>
+          <a class="iconbtn" href="notificacoes-cliente.html" aria-label="Notificações">
+            <span class="ic i-bell" aria-hidden="true"></span><span class="dot"></span>
+          </a>
+          <a href="cliente-perfil.html" aria-label="Meu perfil">
+            <span class="avatar  ph5" aria-hidden="true">JD</span>
+          </a>
+          <a class="sair" href="login.html">Sair</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <h1>Meu perfil</h1>
+      </div>
+      <div class="split r">
+        <div class="grid">
+          <section class="card">
+            <div class="upload">
+              <span class="avatar xl ph5" aria-hidden="true">JD</span>
+              <div>
+                <h2 class="mb0">João Dantas</h2>
+                <p class="muted">Cliente</p>
+                <label class="btn sec sm">
+                  <input type="file" accept="image/*" hidden>
+                  <span class="ic i-upload ic-16" aria-hidden="true"></span> Trocar foto
+                </label>
+              </div>
+            </div>
+            <form action="cliente-perfil.html">
+              <div class="cols">
+                <div class="field">
+                  <label for="nome">Nome completo</label>
+                  <input type="text" id="nome" name="nome" placeholder="" required value="João Dantas">
+                </div>
+                <div class="field">
+                  <label for="email">E-mail</label>
+                  <input type="email" id="email" name="email" placeholder="" required value="danteco@gmail.com">
+                </div>
+                <div class="field">
+                  <label for="tel">Telefone</label>
+                  <input type="tel" id="tel" name="tel" placeholder="" required value="(44) 99999-0000">
+                </div>
+                <div class="field">
+                  <label for="senha">Nova senha</label>
+                  <input type="password" id="senha" name="senha" placeholder="Deixe em branco para manter">
+                </div>
+              </div>
+              <button class="btn verde" type="submit">Salvar alterações</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2>Avaliações recebidas</h2>
+            <p class="muted small">Comentários deixados pelos prestadores que atenderam você.</p>
+            <ul class="lista">
+              <li class="review">
+                <span class="avatar  ph3" aria-hidden="true">CS</span>
+                <div>
+                  <div class="row sp">
+                    <strong>Cleber Santana</strong><span class="muted small">10/11/2026</span>
+                  </div>
+                  <span class="stars" style="--v:5" role="img" aria-label="Nota 5 de 5"></span>
+                  <p>Cliente educado, explicou bem o serviço e foi pontual na conversa.</p>
+                </div>
+              </li>
+              <li class="review">
+                <span class="avatar  ph6" aria-hidden="true">RA</span>
+                <div>
+                  <div class="row sp">
+                    <strong>Rodrigo Alves</strong><span class="muted small">02/10/2026</span>
+                  </div>
+                  <span class="stars" style="--v:4.5" role="img" aria-label="Nota 4,5 de 5"></span>
+                  <p>Combinou tudo no chat e cumpriu o acordo.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <aside class="card">
+          <h3>Minha nota</h3>
+          <div class="kpi">
+            <b><span class="stars" style="--v:4.8" role="img" aria-label="Nota 4,8 de 5"></span> 4,8</b>
+            <small>Nota média dada por prestadores</small>
+          </div>
+          <div class="stat col">
+            <div><b>3</b><small>Serviços contratados</small></div>
+            <div><b>2</b><small>Serviços finalizados</small></div>
+          </div>
+          <a class="btn sec sm" href="cliente-servicos.html">Ver meus serviços</a>
+        </aside>
+      </div>
+    </main>
+    <div class="footer">FixForME · protótipo de telas web</div>
+  </body>
+</html>

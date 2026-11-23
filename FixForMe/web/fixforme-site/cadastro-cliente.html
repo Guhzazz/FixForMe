@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de cliente · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="simple-top">
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <div class="small">Já tem conta? <a href="login.html">Entrar</a></div>
+      </div>
+    </header>
+    <main class="wrap narrow">
+      <a class="back" href="cadastro.html"><span class="ic i-back ic-18" aria-hidden="true"></span> Voltar</a>
+      <div class="card">
+        <h1>Criar conta de cliente</h1>
+        <p class="muted">Preencha seus dados para buscar e contratar prestadores.</p>
+        <form action="cliente-inicio.html">
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Insira seu nome completo" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="Insira o seu e-mail" required>
+            <span class="hint">Vamos validar o seu e-mail.</span>
+          </div>
+          <div class="field">
+            <label for="tel">Telefone</label>
+            <input type="tel" id="tel" name="tel" placeholder="(00) 00000-0000" required pattern="[0-9()\s-]{10,16}">
+            <span class="hint">Vamos validar o seu telefone.</span>
+          </div>
+          <div class="field">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" placeholder="Digite uma senha" required minlength="8">
+          </div>
+          <div class="field">
+            <label for="senha2">Confirme a senha</label>
+            <input type="password" id="senha2" name="senha2" placeholder="Confirme a senha" required minlength="8">
+          </div>
+          <label class="check">
+            <input type="checkbox" required> <span>Li e concordo com os <a href="#">Termos de Uso</a></span>
+          </label>
+          <button class="btn block mt-s" type="submit">Criar conta</button>
+        </form>
+        <p class="small center mt">Já possui conta? <a href="login.html">Entrar</a></p>
+      </div>
+    </main>
+    <div class="footer">FixForME · protótipo de telas web</div>
+  </body>
+</html>

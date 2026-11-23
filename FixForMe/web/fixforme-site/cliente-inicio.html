@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buscar prestadores · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO (telas do contratante)
+      - Menu principal com 4 itens. O contratante também vê o botão "Tornar-se prestador".
+      - Nas telas do prestador o cabeçalho é outro (veja o comentário de topbar_alternado):
+        um menu único que alterna entre "Prestação" e "Contratar".
+      - Clicar na foto de perfil abre a conta: o contratante vai para "Meu perfil" e o prestador para o "Perfil público".
+      - O logo é provisório (img/logo.svg). Para usar o original do Figma, troque o arquivo em img/.
+    -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <a href="cliente-inicio.html" class="on">
+            <span class="ic i-search ic-18" aria-hidden="true"></span><span>Buscar prestadores</span>
+          </a>
+          <a href="cliente-servicos.html">
+            <span class="ic i-list ic-18" aria-hidden="true"></span><span>Meus serviços</span>
+          </a>
+          <a href="mensagens-cliente.html">
+            <span class="ic i-msg ic-18" aria-hidden="true"></span><span>Mensagens</span>
+          </a>
+          <a href="cliente-perfil.html">
+            <span class="ic i-user ic-18" aria-hidden="true"></span><span>Meu perfil</span>
+          </a>
+        </nav>
+        <div class="top-right">
+          <a class="btn sm verde" href="tornar-se-prestador.html">Tornar-se prestador</a>
+          <a class="iconbtn" href="notificacoes-cliente.html" aria-label="Notificações">
+            <span class="ic i-bell" aria-hidden="true"></span><span class="dot"></span>
+          </a>
+          <a href="cliente-perfil.html" aria-label="Meu perfil">
+            <span class="avatar  ph5" aria-hidden="true">JD</span>
+          </a>
+          <a class="sair" href="login.html">Sair</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-h">
+        <div>
+          <h1>
+            Prestadores de serviço
+            <details class="help">
+              <summary aria-label="Ajuda">?</summary>
+              <div class="help-pop">
+                A ordem dos resultados considera a nota média, o plano de divulgação do prestador (Ouro,
+                Prata, Bronze) e o número de serviços concluídos. Prestadores com o perfil desativado não
+                aparecem aqui.
+              </div>
+            </details>
+          </h1>
+          <p class="muted">Encontre o profissional ideal para o seu problema.</p>
+        </div>
+      </div>
+      <form class="split" action="cliente-inicio.html" method="get">
+        <aside class="card">
+          <h3>Filtros</h3>
+          <div class="field">
+            <label for="cidade">Cidade do serviço</label>
+            <input type="text" id="cidade" name="cidade" list="cidades" value="Maringá - PR" placeholder="Ex.: Maringá - PR">
+            <span class="hint">Mostra só prestadores que atendem nessa cidade.</span>
+          </div>
+          <div class="field">
+            <span class="label">Categoria</span>
+            <label class="check"><input type="checkbox" name="cat" value="Encanador"> Encanador</label>
+            <label class="check"><input type="checkbox" name="cat" value="Eletricista"> Eletricista</label>
+            <label class="check"><input type="checkbox" name="cat" value="Pintor"> Pintor</label>
+            <label class="check"><input type="checkbox" name="cat" value="Pedreiro"> Pedreiro</label>
+            <label class="check"><input type="checkbox" name="cat" value="Marceneiro"> Marceneiro</label>
+          </div>
+          <div class="field">
+            <span class="label">Avaliação mínima</span>
+            <label class="check"><input type="radio" name="min" checked> Qualquer nota</label>
+            <label class="check"><input type="radio" name="min"> 3 estrelas ou mais</label>
+            <label class="check"><input type="radio" name="min"> 4 estrelas ou mais</label>
+            <label class="check"><input type="radio" name="min"> 4,5 estrelas ou mais</label>
+          </div>
+          <div class="field">
+            <label for="ord">Ordenar por</label>
+            <select id="ord" name="ord">
+              <option>Relevância</option>
+              <option>Maior nota</option>
+              <option>Mais serviços concluídos</option>
+            </select>
+          </div>
+          <button class="btn verde block" type="submit">Aplicar filtros</button>
+          <p class="small center mt-s"><a href="cliente-inicio.html">Limpar filtros</a></p>
+        </aside>
+        <section>
+          <div class="searchbar">
+            <span class="ic i-search" aria-hidden="true"></span>
+            <input type="search" name="q" placeholder="Nome do prestador" aria-label="Nome do prestador">
+            <button class="btn" type="submit">Buscar</button>
+          </div>
+          <p class="muted small">
+            4 prestadores em Maringá - PR · ordenados por relevância (nota, plano e serviços concluídos)
+          </p>
+          <div class="grid g3">
+            <a class="pcard" href="prestador-perfil-publico.html">
+              <!-- substituir por foto do prestador -->
+              <div class="photo ph1 " role="img" aria-label="Foto de LM (provisória)">LM</div>
+              <span class="plano ouro">Ouro</span>
+              <div class="info">
+                <strong>Lucas Machado</strong><small>Encanador · 132 serviços concluídos</small>
+                <span class="local"><span class="ic i-pin ic-16" aria-hidden="true"></span>Maringá - PR</span>
+                <span class="stars" style="--v:4.9" role="img" aria-label="Nota 4,9 de 5"></span>
+                <span class="nota">4,9</span>
+              </div>
+            </a>
+            <a class="pcard" href="prestador-perfil-publico.html">
+              <!-- substituir por foto do prestador -->
+              <div class="photo ph3 " role="img" aria-label="Foto de CS (provisória)">CS</div>
+              <span class="plano prata">Prata</span>
+              <div class="info">
+                <strong>Cleber Santana</strong><small>Pintor · 87 serviços concluídos</small>
+                <span class="local"><span class="ic i-pin ic-16" aria-hidden="true"></span>Maringá - PR</span>
+                <span class="stars" style="--v:4.5" role="img" aria-label="Nota 4,5 de 5"></span>
+                <span class="nota">4,5</span>
+              </div>
+            </a>
+            <a class="pcard" href="prestador-perfil-publico.html">
+              <!-- substituir por foto do prestador -->
+              <div class="photo ph6 " role="img" aria-label="Foto de ME (provisória)">ME</div>
+              <span class="plano bronze">Bronze</span>
+              <div class="info">
+                <strong>Mario Enrike</strong><small>Pedreiro · 12 serviços concluídos</small>
+                <span class="local"><span class="ic i-pin ic-16" aria-hidden="true"></span>Maringá - PR</span>
+                <span class="stars" style="--v:4.2" role="img" aria-label="Nota 4,2 de 5"></span>
+                <span class="nota">4,2</span>
+              </div>
+            </a>
+            <a class="pcard" href="prestador-perfil-publico.html">
+              <!-- substituir por foto do prestador -->
+              <div class="photo ph5 " role="img" aria-label="Foto de TP (provisória)">TP</div>
+              <div class="info">
+                <strong>Tiago Pereira</strong><small>Eletricista · 7 serviços concluídos</small>
+                <span class="local"><span class="ic i-pin ic-16" aria-hidden="true"></span>Maringá - PR</span>
+                <span class="stars" style="--v:4.0" role="img" aria-label="Nota 4,0 de 5"></span>
+                <span class="nota">4,0</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </form>
+      <datalist id="cidades">
+        <option value="Maringá - PR">
+          <option value="Sarandi - PR">
+            <option value="Paiçandu - PR">
+              <option value="Londrina - PR">
+                <option value="Curitiba - PR"></option>
+              </option>
+            </option>
+          </option>
+        </option>
+      </datalist>
+    </main>
+    <div class="footer">FixForME · protótipo de telas web</div>
+  </body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos · FixForME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO COM MENU ÚNICO (versão alternativa, só nesta tela)
+      - Usado em TODAS as telas do prestador. Não existe a faixa "Área do prestador". O menu fica no lugar de sempre, ao lado do logo,
+        e tem dois conteúdos que aparecem um de cada vez:
+          modo "Prestação": funcionalidades do prestador + botão "Contratar"
+          modo "Contratar": funcionalidades do contratante + botão "Prestação"
+      - Clicar na foto de perfil abre o "Perfil público" (prestador-editar-perfil.html).
+      - A troca usa dois <input type="radio"> escondidos (#modo-prestacao e #modo-contratar).
+        Os botões são <label for="..."> que marcam o radio, e o CSS (:checked) mostra o menu certo.
+        Quando o sistema tiver JavaScript, isso pode virar um clique que troca uma classe.
+    -->
+    <header class="topbar">
+      <input class="modo-radio" type="radio" name="modo" id="modo-contratar" aria-label="Modo contratar">
+      <input class="modo-radio" type="radio" name="modo" id="modo-prestacao" aria-label="Modo prestação" checked>
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <nav class="nav faixa-contratar" aria-label="Contratante">
+          <a href="cliente-inicio.html">
+            <span class="ic i-search ic-18" aria-hidden="true"></span><span>Buscar prestadores</span>
+          </a>
+          <a href="cliente-servicos.html">
+            <span class="ic i-list ic-18" aria-hidden="true"></span><span>Meus serviços</span>
+          </a>
+          <a href="mensagens-cliente.html">
+            <span class="ic i-msg ic-18" aria-hidden="true"></span><span>Mensagens</span>
+          </a>
+          <a href="cliente-perfil.html">
+            <span class="ic i-user ic-18" aria-hidden="true"></span><span>Meu perfil</span>
+          </a>
+          <label class="btn sm verde" for="modo-prestacao">Prestação</label>
+        </nav>
+        <nav class="nav faixa-prestacao" aria-label="Prestação">
+          <a href="prestador-pedidos.html" class="on">
+            <span class="ic i-briefcase ic-18" aria-hidden="true"></span><span>Pedidos recebidos</span>
+          </a>
+          <a href="mensagens-prestador.html">
+            <span class="ic i-msg ic-18" aria-hidden="true"></span><span>Mensagens</span>
+          </a>
+          <a href="prestador-metricas.html">
+            <span class="ic i-chart ic-18" aria-hidden="true"></span><span>Métricas</span>
+          </a>
+          <a href="prestador-planos.html">
+            <span class="ic i-award ic-18" aria-hidden="true"></span><span>Planos</span>
+          </a>
+          <label class="btn sm" for="modo-contratar">Contratar</label>
+        </nav>
+        <div class="top-right">
+          <a class="iconbtn" href="notificacoes-prestador.html" aria-label="Notificações">
+            <span class="ic i-bell" aria-hidden="true"></span><span class="dot"></span>
+          </a>
+          <a href="prestador-editar-perfil.html" aria-label="Perfil público">
+            <span class="avatar  ph3" aria-hidden="true">CS</span>
+          </a>
+          <a class="sair" href="login.html">Sair</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <div>
+          <h1>
+            Pedidos
+            <details class="help">
+              <summary aria-label="Ajuda">?</summary>
+              <div class="help-pop">
+                Todo pedido é feito para você diretamente. Aceite, recuse ou converse com o cliente para
+                combinar data, tempo e valor. Quando os dois confirmarem a conclusão, vocês podem se avaliar.
+              </div>
+            </details>
+          </h1>
+          <p class="muted">Pedidos feitos diretamente para você.</p>
+        </div>
+      </div>
+      <div class="grid g3 mb">
+        <div class="card kpi">
+          <b><span class="stars" style="--v:4.5" role="img" aria-label="Nota 4,5 de 5"></span> 4,5</b>
+          <small>Nota média</small>
+        </div>
+        <div class="card kpi"><b>87</b><small>Serviços concluídos</small></div>
+        <div class="card kpi">
+          <b><span class="plano prata">Prata</span></b>
+          <small>Plano atual · <a href="prestador-planos.html">ver planos</a></small>
+        </div>
+      </div>
+      <div class="tabs">
+        <input type="radio" name="pp" id="pp-0" checked><input type="radio" name="pp" id="pp-1">
+        <input type="radio" name="pp" id="pp-2">
+        <div class="seg">
+          <label for="pp-0">Novos</label><label for="pp-1">Em andamento</label>
+          <label for="pp-2">Finalizados</label>
+        </div>
+        <div class="panes">
+          <section class="pane">
+            <div class="painel">
+              <h3>Novos pedidos</h3>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph4 " role="img" aria-label="Foto de PR (provisória)">PR</div>
+                <div>
+                  <small>Paula Ribeiro · pedido de hoje</small>
+                  <h3>Pintura de quarto</h3>
+                  <div class="acoes">
+                    <a class="btn sm " href="mensagens-prestador.html">Aceitar</a>
+                    <a class="btn sm " href="prestador-servico-detalhe.html#cancelar">Recusar</a>
+                    <a class="btn sm " href="mensagens-prestador.html">Conversar</a>
+                  </div>
+                </div>
+                <div class="lado">
+                  <span class="badge wait">Aguardando você</span>
+                  <a class="ver" href="prestador-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph2 " role="img" aria-label="Foto de EV (provisória)">EV</div>
+                <div>
+                  <small>Everson · pedido de ontem</small>
+                  <h3>Pintura de fachada</h3>
+                  <div class="acoes">
+                    <a class="btn sm " href="mensagens-prestador.html">Aceitar</a>
+                    <a class="btn sm " href="prestador-servico-detalhe.html#cancelar">Recusar</a>
+                    <a class="btn sm " href="mensagens-prestador.html">Conversar</a>
+                  </div>
+                </div>
+                <div class="lado">
+                  <span class="badge wait">Aguardando você</span>
+                  <a class="ver" href="prestador-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="pane">
+            <div class="painel">
+              <h3>Em andamento</h3>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph1 " role="img" aria-label="Foto de PA (provisória)">PA</div>
+                <div>
+                  <small>Pedro Alberto</small>
+                  <h3>Pintar portão</h3>
+                  <div class="acoes">
+                    <a class="btn sm " href="mensagens-prestador.html">Conversar</a>
+                    <a class="btn sm " href="prestador-servico-detalhe.html#concluir">Concluir</a>
+                    <a class="btn sm " href="prestador-servico-detalhe.html#cancelar">Cancelar</a>
+                  </div>
+                </div>
+                <div class="lado">
+                  <span class="badge ">Em andamento</span>
+                  <a class="ver" href="prestador-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="pane">
+            <div class="painel">
+              <h3>Finalizados</h3>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph5 " role="img" aria-label="Foto de JD (provisória)">JD</div>
+                <div>
+                  <small>João Dantas</small>
+                  <h3>Pintura de parede</h3>
+                  <div class="acoes"><a class="btn sm " href="avaliar-cliente.html">Avaliar cliente</a></div>
+                </div>
+                <div class="lado">
+                  <span class="badge ok">Finalizado</span>
+                  <a class="ver" href="prestador-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+              <div class="srv">
+                <!-- substituir pela foto do problema -->
+                <div class="photo ph2 " role="img" aria-label="Foto de EC (provisória)">EC</div>
+                <div>
+                  <small>Ednilson Costa</small>
+                  <h3>Pintura de sala</h3>
+                  <div class="acoes"><span class="badge off">Avaliado</span></div>
+                </div>
+                <div class="lado">
+                  <span class="badge ok">Finalizado</span>
+                  <a class="ver" href="prestador-servico-detalhe.html">Ver detalhes</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div class="footer">FixForME · protótipo de telas web</div>
+  </body>
+</html>
