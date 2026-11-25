@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Logo provisório do FixForME: troque este arquivo pelo logo original do Figma -->
-  <path d="M50 50C46 26 60 8 90 12C90 36 74 50 50 50Z" fill="#56b52c"/>
-  <path d="M50 50C74 46 92 60 88 90C64 90 50 74 50 50Z" fill="#c51fa6"/>
-  <path d="M50 50C54 74 40 92 10 88C10 64 26 50 50 50Z" fill="#7b2a7a"/>
-  <path d="M50 50C26 54 8 40 12 10C36 10 50 26 50 50Z" fill="#3f8a2a"/>
-  <circle cx="50" cy="50" r="13" fill="#fff"/>
-  <circle cx="50" cy="50" r="7" fill="none" stroke="#3a3a3a" stroke-width="4" stroke-dasharray="3 2.2"/>
-</svg>
