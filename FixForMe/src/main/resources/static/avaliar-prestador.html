@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avaliar prestador · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-papel="contratante">
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="cliente-servicos.html"></header>
+    <main class="wrap narrow">
+      <a class="back" data-voltar href="cliente-servicos.html">
+        <span class="ic i-back ic-18" aria-hidden="true"></span> Voltar
+      </a>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <div class="card" id="conteudo" hidden>
+        <h1>Avaliar prestador</h1>
+        <div class="row mt-s">
+          <span class="avatar lg" id="foto" aria-hidden="true"></span>
+          <div>
+            <strong data-campo="alvo-nome"></strong><br>
+            <span class="muted small" data-campo="alvo-papel"></span>
+          </div>
+        </div>
+        <div class="info-box mt" data-campo="aviso"></div>
+        <p class="aviso" id="bloqueio" hidden></p>
+        <form id="form-avaliacao">
+          <div class="field">
+            <span class="label">Sua nota</span>
+            <div class="rate" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+              <input type="radio" id="e5" name="nota" value="5" required>
+              <label for="e5" title="5 estrelas">★</label><input type="radio" id="e4" name="nota" value="4">
+              <label for="e4" title="4 estrelas">★</label><input type="radio" id="e3" name="nota" value="3">
+              <label for="e3" title="3 estrelas">★</label><input type="radio" id="e2" name="nota" value="2">
+              <label for="e2" title="2 estrelas">★</label><input type="radio" id="e1" name="nota" value="1">
+              <label for="e1" title="1 estrelas">★</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="comentario">Comentário</label>
+            <textarea
+              id="comentario"
+              name="comentario"
+              rows="5"
+              placeholder="Conte como foi a experiência..."></textarea>
+          </div>
+          <div class="row">
+            <button class="btn" type="submit">Enviar avaliação</button>
+            <a class="btn sec" data-voltar href="cliente-servicos.html">Agora não</a>
+          </div>
+        </form>
+      </div>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/avaliar.js"></script>
+  </body>
+</html>

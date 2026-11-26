@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notificações · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-area="prestacao">
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="prestacao" data-ativo="notificacoes-prestador.html"></header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <h1>Notificações</h1>
+      </div>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <div class="card" id="lista"></div>
+      <template id="modelo-notificacao">
+        <a class="notif" href="#">
+          <span class="ico"><span class="ic" aria-hidden="true"></span></span>
+          <div>
+            <div><b data-campo="quem"></b><span data-campo="texto"></span></div>
+            <time data-campo="quando"></time>
+          </div>
+          <span class="pt"></span>
+        </a>
+      </template>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/notificacoes.js"></script>
+  </body>
+</html>

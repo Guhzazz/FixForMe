@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perfil do prestador · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="cliente-inicio.html"></header>
+    <main class="wrap">
+      <a class="back" href="cliente-inicio.html">
+        <span class="ic i-back ic-18" aria-hidden="true"></span> Voltar à busca
+      </a>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <div id="conteudo">
+        <div class="card">
+          <div class="perfil-h">
+            <div class="photo" id="foto" role="img"></div>
+            <div class="perfil-info">
+              <div class="row">
+                <span class="plano" id="plano"></span>
+                <h1 class="mb0" data-campo="nome"></h1>
+              </div>
+              <p class="muted" data-campo="categorias"></p>
+              <p class="local">
+                <span class="ic i-pin ic-16" aria-hidden="true"></span> <span data-campo="cidade"></span>
+              </p>
+              <div class="stat">
+                <div>
+                  <b><span class="stars" id="estrelas" role="img"></span> <span data-campo="nota"></span></b>
+                  <small>Nota média</small>
+                </div>
+                <div><b data-campo="concluidos"></b><small>Serviços concluídos</small></div>
+              </div>
+              <div class="row">
+                <a class="btn" id="fazer-pedido" href="#">Fazer pedido</a>
+                <button class="btn verde" type="button" id="enviar-mensagem">
+                  <span class="ic i-msg ic-18" aria-hidden="true"></span> Enviar mensagem
+                </button>
+                <a class="btn perigo sm" id="denunciar" href="#">
+                  <span class="ic i-flag ic-16" aria-hidden="true"></span> Denunciar perfil
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="split r mt">
+          <div class="grid">
+            <section class="card">
+              <h2>Sobre</h2>
+              <p data-campo="descricao"></p>
+              <h3>Especializações</h3>
+              <div class="chips" id="tags"></div>
+            </section>
+            <section class="card">
+              <h2>Avaliações de clientes</h2>
+              <ul class="lista" id="avaliacoes"></ul>
+            </section>
+          </div>
+          <aside class="card">
+            <h2>Certificados</h2>
+            <div id="certificados"></div>
+          </aside>
+        </div>
+      </div>
+      <template id="modelo-certificado">
+        <div class="arquivo">
+          <span class="ic i-file ic-22" aria-hidden="true"></span><span data-campo="nome"></span>
+        </div>
+      </template>
+      <template id="modelo-avaliacao">
+        <li class="review">
+          <span class="avatar" aria-hidden="true"></span>
+          <div>
+            <div class="row sp">
+              <strong data-campo="autor"></strong><span class="muted small" data-campo="data"></span>
+            </div>
+            <span class="stars" role="img"></span>
+            <p data-campo="comentario"></p>
+          </div>
+        </li>
+      </template>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/perfil-publico.js"></script>
+  </body>
+</html>

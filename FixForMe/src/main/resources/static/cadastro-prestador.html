@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de prestador · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="simple-top">
+      <div class="topbar-in">
+        <a class="logo" href="login.html" aria-label="FixForME">
+          <img src="img/logo.svg" width="40" height="40" alt=""><b>FixForME</b>
+        </a>
+        <div class="small">Já tem conta? <a href="login.html">Entrar</a></div>
+      </div>
+    </header>
+    <main class="wrap mid">
+      <a class="back" href="cadastro.html"><span class="ic i-back ic-18" aria-hidden="true"></span> Voltar</a>
+      <div class="card">
+        <h1>Criar conta de prestador</h1>
+        <p class="muted">Cadastre-se com o seu CPF para oferecer seus serviços de forma autônoma.</p>
+        <form id="form-cadastro" data-endpoint="/api/contas/prestador" data-destino="prestador-pedidos.html">
+          <div class="cols">
+            <div class="field">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Insira seu nome completo" required>
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="Insira o seu e-mail" required>
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+            </div>
+            <div class="field">
+              <label for="cpf">CPF</label>
+              <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required pattern="[0-9.\-]{11,14}" inputmode="numeric">
+              <span class="hint">O CPF precisa ser único na plataforma.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="nascimento">Data de nascimento</label>
+            <input type="date" id="nascimento" name="nascimento" placeholder="" required>
+          </div>
+          <div class="field">
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" name="endereco" placeholder="Rua, número, cidade" required>
+          </div>
+          <div class="field">
+            <span class="label">Gênero</span>
+            <div class="seg opt">
+              <label><input type="radio" name="genero" value="Homem" checked><span>Homem</span></label>
+              <label><input type="radio" name="genero" value="Mulher"><span>Mulher</span></label>
+              <label><input type="radio" name="genero" value="Outro/Outra"><span>Outro/Outra</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Categorias de serviço que você presta</span>
+            <div class="chips" id="categorias"></div>
+          </div>
+          <div class="field">
+            <label for="cidade">Cidade onde você trabalha</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Ex.: Maringá - PR" required list="cidades">
+            <span class="hint">
+              Os clientes filtram os prestadores pela cidade do serviço. Você pode mudar isso depois e também
+              desativar o perfil.
+            </span>
+          </div>
+          <div class="cols">
+            <div class="field">
+              <label for="senha">Senha</label>
+              <input type="password" id="senha" name="senha" placeholder="Digite uma senha" required minlength="8">
+            </div>
+            <div class="field">
+              <label for="confirmaSenha">Confirme a senha</label>
+              <input type="password" id="confirmaSenha" name="confirmaSenha" placeholder="Confirme a senha" required minlength="8">
+            </div>
+          </div>
+          <p class="aviso" id="erro" role="alert" hidden></p>
+          <button class="btn block mt-s" type="submit">Cadastrar-se</button>
+        </form>
+        <p class="small center mt">Já possui conta? <a href="login.html">Entrar</a></p>
+      </div>
+      <datalist id="cidades"></datalist>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/cadastro.js"></script>
+  </body>
+</html>

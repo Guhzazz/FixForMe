@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalhes do serviço · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-papel="contratante">
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="cliente-servicos.html"></header>
+    <main class="wrap mid">
+      <a class="back" href="cliente-servicos.html">
+        <span class="ic i-back ic-18" aria-hidden="true"></span> Voltar
+      </a>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <div class="split r" id="conteudo">
+        <div class="grid">
+          <section class="card">
+            <div class="row sp">
+              <h1 class="mb0" data-campo="titulo"></h1>
+              <span class="badge" id="selo"></span>
+            </div>
+            <p class="muted small" data-campo="criado"></p>
+            <p class="local">
+              <span class="ic i-pin ic-16" aria-hidden="true"></span> <span data-campo="local"></span>
+            </p>
+            <h3 class="mt-s">Descrição do problema</h3>
+            <p data-campo="descricao"></p>
+            <div class="info-box">Data, tempo e valor são combinados no chat.</div>
+            <div class="row" id="acoes"></div>
+          </section>
+          <section class="card">
+            <h2>Andamento</h2>
+            <ol class="steps" id="passos"></ol>
+          </section>
+        </div>
+        <aside class="card">
+          <h3>Prestador</h3>
+          <div class="row">
+            <span class="avatar lg" id="outro-foto" aria-hidden="true"></span>
+            <div>
+              <strong data-campo="outro-nome"></strong><br>
+              <span class="muted small" data-campo="outro-papel"></span>
+            </div>
+          </div>
+          <p class="mt-s">
+            <span class="stars" id="outro-estrelas" role="img"></span> <b data-campo="outro-nota"></b>
+          </p>
+          <a class="btn sec sm" id="outro-link" href="#">Ver perfil</a>
+          <hr class="sep">
+          <h3>Avaliação</h3>
+          <p class="small muted" data-campo="avaliacao-texto"></p>
+          <a class="btn sec sm" id="avaliar" href="#">Avaliar prestador</a>
+        </aside>
+      </div>
+      <div class="modal" id="concluir" role="dialog" aria-modal="true">
+        <a class="modal-bg" href="#" aria-label="Fechar"></a>
+        <div class="modal-box">
+          <a class="modal-x" href="#" aria-label="Fechar">
+            <span class="ic i-x ic-22" aria-hidden="true"></span>
+          </a>
+          <h2>Marcar como concluído</h2>
+          <p>
+            Confirme que o serviço foi finalizado. Ele só será contabilizado no histórico quando
+            <b>os dois lados</b> confirmarem.
+          </p>
+          <div class="row">
+            <button class="btn verde" type="button" id="confirmar-conclusao">Confirmar conclusão</button>
+            <a class="btn sec" href="#">Voltar</a>
+          </div>
+        </div>
+      </div>
+      <div class="modal" id="cancelar" role="dialog" aria-modal="true">
+        <a class="modal-bg" href="#" aria-label="Fechar"></a>
+        <div class="modal-box">
+          <a class="modal-x" href="#" aria-label="Fechar">
+            <span class="ic i-x ic-22" aria-hidden="true"></span>
+          </a>
+          <h2>Cancelar serviço</h2>
+          <div class="aviso">
+            Ao cancelar, o serviço sai do histórico e não poderá mais ser marcado como concluído por nenhuma
+            das partes.
+          </div>
+          <form id="form-cancelar">
+            <div class="field">
+              <label for="motivo">Motivo</label>
+              <select id="motivo" name="motivo" required>
+                <option value="" disabled selected>Selecione</option>
+                <option>Encontrei outro profissional</option>
+                <option>Não preciso mais do serviço</option>
+                <option>Não chegamos a um acordo</option>
+                <option>Prestador não respondeu</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="detalhes">Detalhes do motivo</label>
+              <textarea
+                id="detalhes"
+                name="detalhes"
+                rows="4"
+                placeholder="Explique o que aconteceu"
+                required></textarea>
+            </div>
+            <div class="row">
+              <button class="btn perigo" type="submit">Confirmar cancelamento</button>
+              <a class="btn sec" href="#">Voltar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/servico-detalhe.js"></script>
+  </body>
+</html>

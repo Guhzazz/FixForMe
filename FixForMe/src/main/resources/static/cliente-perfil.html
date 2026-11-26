@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu perfil · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="cliente-perfil.html"></header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <h1>Meu perfil</h1>
+      </div>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <div class="split r">
+        <div class="grid">
+          <section class="card">
+            <div class="upload">
+              <span class="avatar xl" id="foto" aria-hidden="true"></span>
+              <div>
+                <h2 class="mb0">Seus dados</h2>
+                <p class="muted">Foto de perfil: em breve.</p>
+              </div>
+            </div>
+            <form id="form-conta">
+              <div class="cols">
+                <div class="field">
+                  <label for="nome">Nome completo</label>
+                  <input type="text" id="nome" name="nome" placeholder="" required>
+                </div>
+                <div class="field">
+                  <label for="email">E-mail</label>
+                  <input type="email" id="email" name="email" placeholder="" required>
+                </div>
+                <div class="field">
+                  <label for="telefone">Telefone</label>
+                  <input type="tel" id="telefone" name="telefone" placeholder="" required>
+                </div>
+                <div class="field">
+                  <label for="novaSenha">Nova senha</label>
+                  <input type="password" id="novaSenha" name="novaSenha" placeholder="Deixe em branco para manter" minlength="8">
+                </div>
+              </div>
+              <p class="sucesso" id="sucesso" role="status" hidden>Dados salvos.</p>
+              <button class="btn verde" type="submit">Salvar alterações</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2>Avaliações recebidas</h2>
+            <p class="muted small">Comentários deixados pelos prestadores que atenderam você.</p>
+            <ul class="lista" id="avaliacoes"></ul>
+          </section>
+        </div>
+        <aside class="card">
+          <h3>Minha nota</h3>
+          <div class="kpi">
+            <b><span class="stars" id="estrelas" role="img"></span> <span data-campo="nota"></span></b>
+            <small data-campo="qtd-avaliacoes"></small>
+          </div>
+          <div class="stat col">
+            <div><b data-campo="contratados"></b><small>Serviços contratados</small></div>
+            <div><b data-campo="finalizados"></b><small>Serviços finalizados</small></div>
+          </div>
+          <a class="btn sec sm" href="cliente-servicos.html">Ver meus serviços</a>
+        </aside>
+      </div>
+      <template id="modelo-avaliacao">
+        <li class="review">
+          <span class="avatar" aria-hidden="true"></span>
+          <div>
+            <div class="row sp">
+              <strong data-campo="autor"></strong><span class="muted small" data-campo="data"></span>
+            </div>
+            <span class="stars" role="img"></span>
+            <p data-campo="comentario"></p>
+          </div>
+        </li>
+      </template>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/cliente-perfil.js"></script>
+  </body>
+</html>

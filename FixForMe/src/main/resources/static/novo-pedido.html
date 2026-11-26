@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Novo pedido · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="cliente-inicio.html"></header>
+    <main class="wrap mid">
+      <a class="back" id="voltar" href="cliente-inicio.html">
+        <span class="ic i-back ic-18" aria-hidden="true"></span> Voltar ao perfil
+      </a>
+      <div class="split r">
+        <section class="card">
+          <h1>Novo pedido</h1>
+          <p class="muted">
+            Conte qual é o problema. Data, tempo e valor do serviço serão combinados na conversa com o
+            prestador.
+          </p>
+          <form id="form-pedido">
+            <div class="field">
+              <label for="descricao">Descrição do problema</label>
+              <textarea
+                id="descricao"
+                name="descricao"
+                rows="8"
+                placeholder="Ex.: A pintura do quarto está gasta e suja, com algumas manchas de umidade perto da janela..."
+                required></textarea>
+            </div>
+            <h3 class="mt">Onde o serviço será feito?</h3>
+            <div class="cols">
+              <div class="field">
+                <label for="cidade">Cidade</label>
+                <input type="text" id="cidade" name="cidade" placeholder="Ex.: Maringá - PR" required list="cidades">
+                <span class="hint">Precisa ser uma cidade em que o prestador atua.</span>
+              </div>
+              <div class="field">
+                <label for="endereco">Endereço</label>
+                <input type="text" id="endereco" name="endereco" placeholder="Rua, número e bairro" required>
+              </div>
+            </div>
+            <div class="info-box">
+              Depois de enviar, o prestador pode aceitar ou recusar o pedido e vocês conversam pelo chat.
+            </div>
+            <p class="aviso" id="erro" role="alert" hidden></p>
+            <div class="row">
+              <button class="btn" type="submit">Enviar pedido</button>
+              <a class="btn sec" id="cancelar" href="cliente-inicio.html">Cancelar</a>
+            </div>
+          </form>
+        </section>
+        <aside class="card">
+          <h3>Prestador escolhido</h3>
+          <div class="row">
+            <span class="avatar lg" id="foto" aria-hidden="true"></span>
+            <div>
+              <strong data-campo="nome"></strong><br><span class="muted small" data-campo="categorias"></span>
+            </div>
+          </div>
+          <p class="mt-s"><span class="stars" id="estrelas" role="img"></span> <b data-campo="nota"></b></p>
+          <p class="small muted" data-campo="concluidos"></p>
+          <p class="local">
+            <span class="ic i-pin ic-16" aria-hidden="true"></span> <span data-campo="cidade"></span>
+          </p>
+        </aside>
+      </div>
+      <datalist id="cidades"></datalist>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/novo-pedido.js"></script>
+  </body>
+</html>

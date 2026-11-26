@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Métricas · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="prestacao" data-ativo="prestador-metricas.html"></header>
+    <main class="wrap">
+      <div class="page-h">
+        <div>
+          <h1>Métricas dos últimos 30 dias</h1>
+          <p class="muted">Veja quantas vezes o seu perfil foi acessado e apareceu nas buscas.</p>
+        </div>
+      </div>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <div class="grid g2 mb">
+        <div class="card kpi"><b data-campo="total-acessos"></b><small>Acessos ao perfil</small></div>
+        <div class="card kpi">
+          <b data-campo="total-aparicoes"></b><small>Aparições nas buscas dos clientes</small>
+        </div>
+      </div>
+      <div class="grid g2">
+        <section class="card">
+          <h2>Acessos ao perfil</h2>
+          <div class="bars" id="barras-acessos" role="img" aria-label="Gráfico dos últimos 30 dias"></div>
+          <div class="axis"><span>há 30 dias</span><span>hoje</span></div>
+        </section>
+        <section class="card">
+          <h2>Aparições nas buscas</h2>
+          <div class="bars verde" id="barras-aparicoes" role="img" aria-label="Gráfico dos últimos 30 dias"></div>
+          <div class="axis"><span>há 30 dias</span><span>hoje</span></div>
+        </section>
+      </div>
+      <p class="small muted mt" id="detalhadas" hidden>Seu plano inclui métricas detalhadas.</p>
+      <div class="lock mt" id="bloqueio">
+        <span class="ic i-lock ic-28" aria-hidden="true"></span>
+        <div><strong>Métricas estatísticas mais detalhadas</strong><br>Disponíveis em planos superiores.</div>
+        <a class="btn verde push" href="prestador-planos.html">Ver planos</a>
+      </div>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/metricas.js"></script>
+  </body>
+</html>

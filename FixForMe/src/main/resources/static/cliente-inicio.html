@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buscar prestadores · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="cliente-inicio.html"></header>
+    <main class="wrap">
+      <div class="page-h">
+        <div>
+          <h1>
+            Prestadores de serviço
+            <details class="help">
+              <summary aria-label="Ajuda">?</summary>
+              <div class="help-pop">
+                A ordem dos resultados considera a nota média, o plano de divulgação do prestador (Ouro,
+                Prata, Bronze) e o número de serviços concluídos. Prestadores com o perfil desativado não
+                aparecem aqui.
+              </div>
+            </details>
+          </h1>
+          <p class="muted">Encontre o profissional ideal para o seu problema.</p>
+        </div>
+      </div>
+      <form class="split" id="form-filtros">
+        <aside class="card">
+          <h3>Filtros</h3>
+          <div class="field">
+            <label for="cidade">Cidade do serviço</label>
+            <input type="text" id="cidade" name="cidade" list="cidades" placeholder="Ex.: Maringá - PR">
+            <span class="hint">Mostra só prestadores que atendem nessa cidade.</span>
+          </div>
+          <div class="field">
+            <span class="label">Categoria</span>
+            <div id="categorias"></div>
+          </div>
+          <div class="field">
+            <span class="label">Avaliação mínima</span>
+            <label class="check"><input type="radio" name="notaMin" value="" checked> Qualquer nota</label>
+            <label class="check"><input type="radio" name="notaMin" value="3"> 3 estrelas ou mais</label>
+            <label class="check"><input type="radio" name="notaMin" value="4"> 4 estrelas ou mais</label>
+            <label class="check"><input type="radio" name="notaMin" value="4.5"> 4,5 estrelas ou mais</label>
+          </div>
+          <div class="field">
+            <label for="ordem">Ordenar por</label>
+            <select id="ordem" name="ordem">
+              <option value="relevancia">Relevância</option>
+              <option value="maior-nota">Maior nota</option>
+              <option value="mais-concluidos">Mais serviços concluídos</option>
+            </select>
+          </div>
+          <button class="btn verde block" type="reset">Limpar filtros</button>
+        </aside>
+        <section>
+          <div class="searchbar">
+            <span class="ic i-search" aria-hidden="true"></span>
+            <input type="search" name="q" placeholder="Nome do prestador" aria-label="Nome do prestador">
+            <button class="btn" type="submit">Buscar</button>
+          </div>
+          <p class="muted small" id="contagem" aria-live="polite"></p>
+          <p class="aviso" id="erro" role="alert" hidden></p>
+          <p class="vazio" id="vazio" hidden>Nenhum prestador encontrado com esses filtros.</p>
+          <div class="grid g3" id="resultados"></div>
+        </section>
+      </form>
+      <template id="modelo-card">
+        <a class="pcard" href="#">
+          <div class="photo" role="img"></div>
+          <span class="plano"></span>
+          <div class="info">
+            <strong data-campo="nome"></strong><small data-campo="detalhe"></small>
+            <span class="local">
+              <span class="ic i-pin ic-16" aria-hidden="true"></span><span data-campo="cidade"></span>
+            </span>
+            <span class="stars" role="img"></span> <span class="nota"></span>
+          </div>
+        </a>
+      </template>
+      <datalist id="cidades"></datalist>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/busca.js"></script>
+  </body>
+</html>

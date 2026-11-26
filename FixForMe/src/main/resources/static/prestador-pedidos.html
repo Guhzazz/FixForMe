@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-papel="prestador">
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="prestacao" data-ativo="prestador-pedidos.html"></header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <div>
+          <h1>
+            Pedidos
+            <details class="help">
+              <summary aria-label="Ajuda">?</summary>
+              <div class="help-pop">
+                Todo pedido é feito para você diretamente. Aceite, recuse ou converse com o cliente para
+                combinar data, tempo e valor. Quando os dois confirmarem a conclusão, vocês podem se avaliar.
+              </div>
+            </details>
+          </h1>
+          <p class="muted">Pedidos feitos diretamente para você.</p>
+        </div>
+      </div>
+      <div class="grid g3 mb">
+        <div class="card kpi">
+          <b><span class="stars" id="estrelas" role="img"></span> <span data-campo="nota"></span></b>
+          <small>Nota média</small>
+        </div>
+        <div class="card kpi"><b data-campo="concluidos"></b><small>Serviços concluídos</small></div>
+        <div class="card kpi">
+          <b data-campo="plano"></b>
+          <small>Plano atual · <a href="prestador-planos.html">ver planos</a></small>
+        </div>
+      </div>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <div class="tabs">
+        <input type="radio" name="pp" id="pp-0" checked><input type="radio" name="pp" id="pp-1">
+        <input type="radio" name="pp" id="pp-2">
+        <div class="seg">
+          <label for="pp-0">Novos</label><label for="pp-1">Em andamento</label>
+          <label for="pp-2">Finalizados</label>
+        </div>
+        <div class="panes">
+          <section class="pane">
+            <div class="painel" id="painel-novos">
+              <h3>Novos pedidos</h3>
+            </div>
+          </section>
+          <section class="pane">
+            <div class="painel" id="painel-andamento">
+              <h3>Em andamento</h3>
+            </div>
+          </section>
+          <section class="pane">
+            <div class="painel" id="painel-finalizados">
+              <h3>Finalizados</h3>
+            </div>
+          </section>
+        </div>
+      </div>
+      <template id="modelo-servico">
+        <div class="srv">
+          <div class="photo" role="img"></div>
+          <div>
+            <small data-campo="legenda"></small>
+            <h3 data-campo="titulo"></h3>
+            <div class="acoes"></div>
+          </div>
+          <div class="lado"><span class="badge"></span><a class="ver" href="#">Ver detalhes</a></div>
+        </div>
+      </template>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/servicos.js"></script>
+  </body>
+</html>

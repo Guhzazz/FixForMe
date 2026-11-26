@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tornar-se prestador · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="cliente-perfil.html"></header>
+    <main class="wrap mid">
+      <a class="back" href="cliente-perfil.html">
+        <span class="ic i-back ic-18" aria-hidden="true"></span> Voltar
+      </a>
+      <div class="card">
+        <h1>Tornar-se prestador</h1>
+        <p class="muted">
+          Você continua com tudo o que já faz como contratante (buscar, contratar, conversar e avaliar) e
+          passa a poder receber pedidos.
+        </p>
+        <div class="info-box">
+          Seu nome, e-mail, telefone e senha são os mesmos da sua conta. Falta só informar os dados de
+          prestador.
+        </div>
+        <form
+          id="form-cadastro"
+          data-endpoint="/api/conta/tornar-se-prestador"
+          data-destino="prestador-pedidos.html"
+          data-logado="sim">
+          <div class="cols">
+            <div class="field">
+              <label for="cpf">CPF</label>
+              <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required pattern="[0-9.\-]{11,14}" inputmode="numeric">
+              <span class="hint">O CPF precisa ser único na plataforma.</span>
+            </div>
+            <div class="field">
+              <label for="nascimento">Data de nascimento</label>
+              <input type="date" id="nascimento" name="nascimento" placeholder="" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" name="endereco" placeholder="Rua, número, cidade" required>
+          </div>
+          <div class="field">
+            <span class="label">Gênero</span>
+            <div class="seg opt">
+              <label><input type="radio" name="genero" value="Homem" checked><span>Homem</span></label>
+              <label><input type="radio" name="genero" value="Mulher"><span>Mulher</span></label>
+              <label><input type="radio" name="genero" value="Outro/Outra"><span>Outro/Outra</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Categorias de serviço que você presta</span>
+            <div class="chips" id="categorias"></div>
+          </div>
+          <div class="field">
+            <label for="cidade">Cidade onde você trabalha</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Ex.: Maringá - PR" required list="cidades">
+            <span class="hint">
+              Os clientes filtram os prestadores pela cidade do serviço. Você pode mudar isso depois e também
+              desativar o perfil.
+            </span>
+          </div>
+          <p class="aviso" id="erro" role="alert" hidden></p>
+          <button class="btn block mt-s" type="submit">Tornar-se prestador</button>
+        </form>
+      </div>
+      <datalist id="cidades"></datalist>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/cadastro.js"></script>
+  </body>
+</html>

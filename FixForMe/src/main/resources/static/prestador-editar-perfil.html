@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu perfil público · FixForME</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!--
+      CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
+      - contratante comum: menu do contratante + botão "Tornar-se prestador";
+      - prestador: um único menu que alterna entre "Prestação" e "Contratar".
+      data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
+    -->
+    <header class="topbar" id="cabecalho" data-area="prestacao" data-ativo="prestador-editar-perfil.html"></header>
+    <main class="wrap mid">
+      <div class="page-h">
+        <div>
+          <h1>Meu perfil público</h1>
+          <p class="muted">É assim que os clientes veem você na busca.</p>
+        </div>
+        <span class="badge" id="selo-status"></span>
+      </div>
+      <p class="aviso" id="erro" role="alert" hidden></p>
+      <form id="form-perfil">
+        <div class="split r">
+          <div class="grid">
+            <section class="card">
+              <h2>Dados e descrição</h2>
+              <div class="cols">
+                <div class="field">
+                  <label for="nome">Nome completo</label>
+                  <input type="text" id="nome" name="nome" placeholder="" required>
+                </div>
+                <div class="field">
+                  <label for="email">E-mail</label>
+                  <input type="email" id="email" name="email" placeholder="" required>
+                </div>
+                <div class="field">
+                  <label for="telefone">Telefone</label>
+                  <input type="tel" id="telefone" name="telefone" placeholder="" required>
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">Categorias de serviço</span>
+                <div class="chips" id="categorias"></div>
+              </div>
+              <div class="field">
+                <span class="label">Descrição</span>
+                <div
+                  class="rte"
+                  id="descricao"
+                  contenteditable="true"
+                  role="textbox"
+                  aria-label="Descrição do perfil"></div>
+              </div>
+            </section>
+            <section class="card">
+              <h2>Disponibilidade e local</h2>
+              <div class="field">
+                <span class="label">Status do perfil</span>
+                <div class="seg opt">
+                  <label><input type="radio" name="status" value="Ativo" checked><span>Ativo</span></label>
+                  <label><input type="radio" name="status" value="Inativo"><span>Inativo</span></label>
+                </div>
+                <span class="hint">
+                  Com o perfil desativado você não aparece nas buscas e não recebe novos pedidos.
+                </span>
+              </div>
+              <div class="field">
+                <label for="cidade">Cidade onde você trabalha</label>
+                <input type="text" id="cidade" name="cidade" placeholder="" required list="cidades">
+                <span class="hint">Os clientes filtram os prestadores pela cidade do serviço.</span>
+              </div>
+            </section>
+            <section class="card">
+              <h2>Certificados</h2>
+              <div id="certificados"></div>
+              <p class="small muted">Envio de certificados: em breve.</p>
+            </section>
+          </div>
+          <aside class="card">
+            <h3>Foto de perfil</h3>
+            <div class="photo foto-perfil" id="foto" role="img"></div>
+            <p class="small muted mt-s">Troca de foto: em breve.</p>
+            <hr class="sep">
+            <button class="btn verde block" type="submit">Salvar perfil</button>
+            <p class="sucesso" id="sucesso" role="status" hidden>Perfil salvo.</p>
+          </aside>
+        </div>
+      </form>
+      <section class="card mt">
+        <h2>Minhas avaliações</h2>
+        <div class="grid g2 mb">
+          <div class="info-box flat">
+            <strong>Como prestador</strong>
+            <div class="nota nota-lg">
+              <span class="stars" id="estrelas-prestador" role="img"></span>
+              <span data-campo="nota-prestador"></span>
+            </div>
+            <span class="small" data-campo="info-prestador"></span>
+          </div>
+          <div class="info-box flat">
+            <strong>Como cliente</strong>
+            <div class="nota nota-lg">
+              <span class="stars" id="estrelas-cliente" role="img"></span>
+              <span data-campo="nota-cliente"></span>
+            </div>
+            <span class="small" data-campo="info-cliente"></span>
+          </div>
+        </div>
+        <div class="seg" role="tablist">
+          <button type="button" role="tab" data-aba="aba-prestador" aria-selected="true">
+            Como prestador
+          </button>
+          <button type="button" role="tab" data-aba="aba-cliente" aria-selected="false">Como cliente</button>
+        </div>
+        <div id="aba-prestador">
+          <p class="muted small">Comentários deixados por clientes sobre os serviços que você prestou.</p>
+          <ul class="lista" id="avaliacoes-prestador"></ul>
+        </div>
+        <div id="aba-cliente" hidden>
+          <p class="muted small">
+            Comentários deixados por prestadores sobre os serviços que você contratou. Visíveis apenas para
+            prestadores e para você.
+          </p>
+          <ul class="lista" id="avaliacoes-cliente"></ul>
+        </div>
+      </section>
+      <datalist id="cidades"></datalist>
+      <template id="modelo-avaliacao">
+        <li class="review">
+          <span class="avatar" aria-hidden="true"></span>
+          <div>
+            <div class="row sp">
+              <strong data-campo="autor"></strong><span class="muted small" data-campo="data"></span>
+            </div>
+            <span class="stars" role="img"></span>
+            <p data-campo="comentario"></p>
+          </div>
+        </li>
+      </template>
+    </main>
+    <div class="footer">FixForME · projeto da disciplina</div>
+    <script type="module" src="js/prestador-perfil.js"></script>
+  </body>
+</html>
