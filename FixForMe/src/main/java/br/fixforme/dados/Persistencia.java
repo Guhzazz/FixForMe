@@ -1,20 +1,28 @@
-package br.fixforme.modelo;
+package br.fixforme.dados;
 
-import Conexao.Conexao;
-import Dao.AvaliacaoDAO;
-import Dao.CertificadoDAO;
-import Dao.ContratanteDAO;
-import Dao.ConversaDAO;
-import Dao.DenunciaDAO;
-import Dao.MensagemDAO;
-import Dao.MetricaDiariaDAO;
-import Dao.NotificacaoDAO;
-import Dao.PlanoDAO;
-import Dao.PrestadorDAO;
-import Dao.PrestadorTiposDAO;
-import Dao.ServicoDAO;
-import Dao.TipoServicoDAO;
+import br.fixforme.dados.Conexao;
+import br.fixforme.dados.dao.AvaliacaoDAO;
+import br.fixforme.dados.dao.CertificadoDAO;
+import br.fixforme.dados.dao.ContratanteDAO;
+import br.fixforme.dados.dao.ConversaDAO;
+import br.fixforme.dados.dao.DenunciaDAO;
+import br.fixforme.dados.dao.MensagemDAO;
+import br.fixforme.dados.dao.MetricaDiariaDAO;
+import br.fixforme.dados.dao.NotificacaoDAO;
+import br.fixforme.dados.dao.PlanoDAO;
+import br.fixforme.dados.dao.PrestadorDAO;
+import br.fixforme.dados.dao.PrestadorTiposDAO;
+import br.fixforme.dados.dao.ServicoDAO;
+import br.fixforme.dados.dao.TipoServicoDAO;
 import br.fixforme.comum.Catalogo;
+import br.fixforme.modelo.Avaliacao;
+import br.fixforme.modelo.Conversa;
+import br.fixforme.modelo.Denuncia;
+import br.fixforme.modelo.Mensagem;
+import br.fixforme.modelo.Notificacao;
+import br.fixforme.modelo.Plano;
+import br.fixforme.modelo.Servico;
+import br.fixforme.modelo.Usuario;
 import br.fixforme.comum.Excecoes.ErroDeBancoException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,7 +37,7 @@ import java.util.Map;
 /**
  * Liga o Banco aos DAOs:
  *
- *   regras (pacote servico)  ->  Banco (listas em memória)  ->  Persistencia  ->  DAOs (pacote Dao)  ->  MySQL
+ *   regras (pacote servico)  ->  Banco (listas em memória)  ->  Persistencia  ->  DAOs (pacote dados.dao)  ->  MySQL
  *
  * Também cria as tabelas (schema.sql) e transforma os erros de SQL em ErroDeBancoException,
  * que o TratadorDeErros mostra na tela.

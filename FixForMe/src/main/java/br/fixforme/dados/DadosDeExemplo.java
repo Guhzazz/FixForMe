@@ -1,113 +1,26 @@
-package br.fixforme.modelo;
+package br.fixforme.dados;
 
+import br.fixforme.modelo.Avaliacao;
+import br.fixforme.modelo.Conversa;
+import br.fixforme.modelo.Mensagem;
+import br.fixforme.modelo.Notificacao;
+import br.fixforme.modelo.Plano;
+import br.fixforme.modelo.Servico;
+import br.fixforme.modelo.Usuario;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.atomic.AtomicLong;
-import org.springframework.stereotype.Component;
 
 /**
- * Os dados que as regras usam. As listas ficam em memória (as consultas são rápidas e as regras
- * ficam simples), mas tudo é gravado no MySQL pela Persistencia (que usa os DAOs):
- *  - ao iniciar, as listas são lidas do banco; se o banco estiver vazio, os dados de exemplo
- *    (método semear) são criados e gravados uma única vez;
- *  - toda mudança passa pelos métodos inserir/atualizar abaixo, que gravam na hora.
- * Para recomeçar do zero, apague o banco: DROP DATABASE fixforme;
- *
- * Regra para quem mexer nas regras: depois de alterar um objeto, chame banco.atualizar(objeto);
- * para criar, use banco.inserir(objeto) (nunca lista.add direto, senão não vai para o MySQL).
+ * Dados de exemplo criados na primeira execução (banco vazio). O Banco chama semear() e depois
+ * a Persistencia grava tudo no MySQL de uma vez.
  */
-@Component
-public class Banco {
+final class DadosDeExemplo {
 
-    public final List<Usuario> usuarios = new CopyOnWriteArrayList<>();
-    public final List<Servico> servicos = new CopyOnWriteArrayList<>();
-    public final List<Avaliacao> avaliacoes = new CopyOnWriteArrayList<>();
-    public final List<Conversa> conversas = new CopyOnWriteArrayList<>();
-    public final List<Mensagem> mensagens = new CopyOnWriteArrayList<>();
-    public final List<Notificacao> notificacoes = new CopyOnWriteArrayList<>();
-    public final List<Denuncia> denuncias = new CopyOnWriteArrayList<>();
+    private final Banco b;
 
-    /** Acessos ao perfil e aparições em buscas nos últimos 30 dias (a última posição é hoje). */
-    public static class Metrica {
-        public final int[] acessos = new int[30];
-        public final int[] aparicoes = new int[30];
-    }
+    private DadosDeExemplo(Banco b) { this.b = b; }
 
-    public final Map<Long, Metrica> metricas = new ConcurrentHashMap<>();
-
-    private final AtomicLong sequencia = new AtomicLong(1000);
-
-    private final Persistencia bd = new Persistencia();
-
-    public Banco() {
-        bd.criarTabelas();
-        if (bd.vazio()) {
-            semear();
-            bd.gravarTudo(this);
-        } else {
-            sequencia.set(Math.max(1000, bd.carregar(this)));
-        }
-    }
-
-    public long proximoId() { return sequencia.incrementAndGet(); }
-
-    // ---------------------------------------------------------------- gravações (memória + MySQL)
-
-    public void inserir(Usuario u) { bd.inserir(u); usuarios.add(u); }
-    public void atualizar(Usuario u) { bd.atualizar(u); }
-
-    public void inserir(Servico s) { bd.inserir(s); servicos.add(s); }
-    public void atualizar(Servico s) { bd.atualizar(s); }
-
-    public void inserir(Conversa c) { bd.inserir(c); conversas.add(c); }
-
-    public void inserir(Mensagem m) { bd.inserir(m); mensagens.add(m); }
-    public void atualizar(Mensagem m) { bd.atualizar(m); }
-
-    public void inserir(Avaliacao a) { bd.inserir(a); avaliacoes.add(a); }
-
-    public void inserir(Notificacao n) { bd.inserir(n); notificacoes.add(n); }
-    public void atualizar(Notificacao n) { bd.atualizar(n); }
-
-    public void inserir(Denuncia d) { bd.inserir(d); denuncias.add(d); }
-
-    /** +1 acesso ao perfil hoje. */
-    public void contarAcesso(long prestadorId) {
-        Metrica m = metrica(prestadorId);
-        m.acessos[29]++;
-        bd.salvarMetrica(prestadorId, m.acessos[29], m.aparicoes[29], java.time.LocalDate.now());
-    }
-
-    /** +1 aparição na busca hoje. */
-    public void contarAparicao(long prestadorId) {
-        Metrica m = metrica(prestadorId);
-        m.aparicoes[29]++;
-        bd.salvarMetrica(prestadorId, m.acessos[29], m.aparicoes[29], java.time.LocalDate.now());
-    }
-
-    public Usuario usuario(long id) {
-        return usuarios.stream().filter(u -> u.id == id).findFirst().orElse(null);
-    }
-
-    public Usuario usuarioPorEmail(String email) {
-        if (email == null) return null;
-        return usuarios.stream().filter(u -> u.email.equalsIgnoreCase(email.trim())).findFirst().orElse(null);
-    }
-
-    public Servico servico(long id) {
-        return servicos.stream().filter(s -> s.id == id).findFirst().orElse(null);
-    }
-
-    public Conversa conversa(long id) {
-        return conversas.stream().filter(c -> c.id == id).findFirst().orElse(null);
-    }
-
-    public Metrica metrica(long prestadorId) {
-        return metricas.computeIfAbsent(prestadorId, id -> new Metrica());
-    }
+    static void semear(Banco b) { new DadosDeExemplo(b).semear(); }
 
     // =====================================================================
     //  DADOS DE EXEMPLO (os mesmos personagens das telas do protótipo)
@@ -251,9 +164,9 @@ public class Banco {
                 "mensagens-cliente.html?id=" + cLucasCleber.id, agora.minusDays(2), true);
 
         // ---- métricas dos últimos 30 dias (curvas de exemplo)
-        for (Usuario u : usuarios) {
+        for (Usuario u : b.usuarios) {
             if (!u.ehPrestador) continue;
-            Metrica m = metrica(u.id);
+            Banco.Metrica m = b.metrica(u.id);
             double escala = 0.6 + (u.id % 5) * 0.2;
             for (int i = 0; i < 30; i++) {
                 m.acessos[i] = (int) ((46 + 22 * Math.sin(i / 3.0) + i * 1.6) * escala);
@@ -268,7 +181,7 @@ public class Banco {
 
     private Usuario contratante(String nome, String email, String tel, String cor, double nota, int qtd) {
         Usuario u = new Usuario();
-        u.id = proximoId();
+        u.id = b.proximoId();
         u.nome = nome;
         u.email = email;
         u.telefone = tel;
@@ -276,7 +189,7 @@ public class Banco {
         u.corFoto = cor;
         u.notaBaseContratante = nota;
         u.qtdBaseContratante = qtd;
-        usuarios.add(u);
+        b.usuarios.add(u);
         return u;
     }
 
@@ -299,7 +212,7 @@ public class Banco {
     private Servico servico(Usuario contratante, Usuario prestador, Servico.Estado estado, LocalDateTime criado,
                             String descricao, String cidade, String endereco) {
         Servico s = new Servico();
-        s.id = proximoId();
+        s.id = b.proximoId();
         s.contratanteId = contratante.id;
         s.prestadorId = prestador.id;
         s.estado = estado;
@@ -312,14 +225,14 @@ public class Banco {
             s.concluidoPeloContratante = true;
             s.concluidoPeloPrestador = true;
         }
-        servicos.add(s);
+        b.servicos.add(s);
         return s;
     }
 
     private void avaliacao(long servicoId, Usuario autor, Usuario alvo, boolean comoPrestador, int nota, String comentario,
                            LocalDateTime data) {
         Avaliacao a = new Avaliacao();
-        a.id = proximoId();
+        a.id = b.proximoId();
         a.servicoId = servicoId;
         a.autorId = autor.id;
         a.alvoId = alvo.id;
@@ -327,15 +240,15 @@ public class Banco {
         a.nota = nota;
         a.comentario = comentario;
         a.data = data;
-        avaliacoes.add(a);
+        b.avaliacoes.add(a);
     }
 
     private Conversa conversa(Usuario contratante, Usuario prestador) {
         Conversa c = new Conversa();
-        c.id = proximoId();
+        c.id = b.proximoId();
         c.contratanteId = contratante.id;
         c.prestadorId = prestador.id;
-        conversas.add(c);
+        b.conversas.add(c);
         return c;
     }
 
@@ -349,19 +262,19 @@ public class Banco {
 
     private void mensagem(Conversa c, long autorId, String texto, LocalDateTime t, boolean lida) {
         Mensagem m = new Mensagem();
-        m.id = proximoId();
+        m.id = b.proximoId();
         m.conversaId = c.id;
         m.autorId = autorId;
         m.texto = texto;
         m.instante = t;
         m.lida = lida;
-        mensagens.add(m);
+        b.mensagens.add(m);
     }
 
     private void notificar(Usuario u, String area, String icone, String quem, String texto, String link,
                            LocalDateTime t, boolean lida) {
         Notificacao n = new Notificacao();
-        n.id = proximoId();
+        n.id = b.proximoId();
         n.usuarioId = u.id;
         n.area = area;
         n.icone = icone;
@@ -370,6 +283,6 @@ public class Banco {
         n.link = link;
         n.instante = t;
         n.lida = lida;
-        notificacoes.add(n);
+        b.notificacoes.add(n);
     }
 }

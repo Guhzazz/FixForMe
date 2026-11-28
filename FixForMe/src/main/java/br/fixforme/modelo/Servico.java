@@ -27,4 +27,23 @@ public class Servico {
 
     public String motivoCancelamento;
     public long canceladoPor;
+
+    // ---- "eu" é sempre um dos dois lados do serviço (o contratante ou o prestador)
+
+    public boolean ehContratante(Usuario eu) { return contratanteId == eu.id; }
+
+    /** Id da outra pessoa do serviço. */
+    public long outroLado(Usuario eu) { return ehContratante(eu) ? prestadorId : contratanteId; }
+
+    public boolean jaConcluiu(Usuario u) { return ehContratante(u) ? concluidoPeloContratante : concluidoPeloPrestador; }
+
+    public boolean jaAvaliou(Usuario u) { return ehContratante(u) ? avaliadoPeloContratante : avaliadoPeloPrestador; }
+
+    public void marcarConcluido(Usuario eu) {
+        if (ehContratante(eu)) concluidoPeloContratante = true; else concluidoPeloPrestador = true;
+    }
+
+    public void marcarAvaliado(Usuario eu) {
+        if (ehContratante(eu)) avaliadoPeloContratante = true; else avaliadoPeloPrestador = true;
+    }
 }

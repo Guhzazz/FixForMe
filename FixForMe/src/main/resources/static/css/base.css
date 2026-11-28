@@ -1,0 +1,427 @@
+/* Base: cores (variáveis), reset, ícones, barra superior, estrutura da página e utilitários. */
+
+:root {
+  --roxo: #9b2a8c;
+  --roxo-esc: #4a3d80;
+  --verde: #43872d;
+  --verde-esc: #263322;
+  --verde-claro: #e8f2e4;
+  --painel: #3b4a39;
+  --texto: #1d1b20;
+  --mudo: #6b6b76;
+  --linha: #e4e4ea;
+  --fundo: #f5f5f8;
+  --estrela: #f5b301;
+  --aviso: #b3261e;
+  --raio: 18px;
+  --sombra: 0 4px 20px rgba(0,0,0,.08);
+  --fonte: "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --titulo: "Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--titulo);
+  margin: 0 0 .4em;
+  line-height: 1.25;
+  color: var(--texto);
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+p {
+  margin: 0 0 .8em;
+}
+
+a {
+  color: var(--roxo-esc);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.muted {
+  color: var(--mudo);
+}
+
+.small {
+  font-size: 14px;
+}
+
+.center {
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sp {
+  justify-content: space-between;
+}
+
+.mt {
+  margin-top: 20px;
+}
+
+.mt-s {
+  margin-top: 10px;
+}
+
+.mb0 {
+  margin-bottom: 0;
+}
+
+.ic {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: var(--icone) center/contain no-repeat;
+  mask: var(--icone) center/contain no-repeat;
+}
+
+.ic-16 {
+  width: 16px;
+  height: 16px;
+}
+
+.ic-18 {
+  width: 18px;
+  height: 18px;
+}
+
+.ic-22 {
+  width: 22px;
+  height: 22px;
+}
+
+.ic-28 {
+  width: 28px;
+  height: 28px;
+}
+
+.ic-34 {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- barra superior ---------- */
+.topbar {
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(0,0,0,.08);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 24px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--verde);
+}
+
+.logo img {
+  display: block;
+}
+
+.logo b {
+  font-family: var(--titulo);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -.3px;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 12px;
+  flex: 1;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: var(--mudo);
+  text-decoration: none;
+  font: 600 15px var(--titulo);
+  position: relative;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  background: var(--fundo);
+}
+
+.nav .btn {
+  margin-left: 8px;
+}
+
+.nav a.on {
+  color: var(--verde);
+}
+
+.nav a.on::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--verde);
+  box-shadow: 0 -2px 6px #b9b1ff;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconbtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--texto);
+  text-decoration: none;
+  background: var(--fundo);
+}
+
+.iconbtn .dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--roxo);
+  border: 2px solid #fff;
+}
+
+.sair {
+  font-size: 14px;
+  color: var(--mudo);
+}
+
+.simple-top {
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(0,0,0,.06);
+}
+
+.simple-top .topbar-in {
+  justify-content: space-between;
+}
+
+/* ---------- estrutura ---------- */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.wrap.narrow {
+  max-width: 640px;
+}
+
+.wrap.mid {
+  max-width: 860px;
+}
+
+.page-h {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.page-h h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 4px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--texto);
+  margin-bottom: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+.card h2 {
+  margin-bottom: .6em;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.g2 {
+  grid-template-columns: repeat(2,1fr);
+}
+
+.g3 {
+  grid-template-columns: repeat(3,1fr);
+}
+
+.g4 {
+  grid-template-columns: repeat(4,1fr);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.split.r {
+  grid-template-columns: 1fr 320px;
+}
+
+/* local (cidade / endereço) */
+.local {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mudo);
+  font-size: 14px;
+  margin: 0 0 .8em;
+}
+
+.pcard .info .local {
+  color: #fff;
+  opacity: .85;
+  font-size: 13px;
+  margin: 2px 0 0;
+}
+
+/* utilitários que substituem estilos escritos direto no HTML */
+.mb {
+  margin-bottom: 24px;
+}
+
+.top {
+  align-items: start;
+}
+
+.push {
+  margin-left: auto;
+}
+
+.sep {
+  border: 0;
+  border-top: 1px solid var(--linha);
+  margin: 20px 0;
+}
+
+.perfil-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.nota-lg {
+  font-size: 28px;
+}
+
+.info-box.flat {
+  margin: 0;
+}
+
+.stat.col {
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.photo.foto-upload {
+  width: 110px;
+  height: 110px;
+  border-radius: 20px;
+}
+
+.photo.foto-perfil {
+  width: 100%;
+  height: 220px;
+  border-radius: 18px;
+}
+
+.pcard .nota {
+  font-size: 14px;
+  color: #fff;
+}
+
+.footer {
+  text-align: center;
+  color: var(--mudo);
+  font-size: 13px;
+  padding: 24px;
+}
+

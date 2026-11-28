@@ -5,23 +5,23 @@ import br.fixforme.comum.Excecoes.ProibidoException;
 import br.fixforme.comum.Excecoes.RegraDeNegocioException;
 import br.fixforme.comum.Formatos;
 import br.fixforme.modelo.Avaliacao;
-import br.fixforme.modelo.Banco;
+import br.fixforme.dados.Banco;
 import br.fixforme.modelo.Conversa;
 import br.fixforme.modelo.Servico;
 import br.fixforme.modelo.Servico.Estado;
 import br.fixforme.modelo.Usuario;
-import br.fixforme.web.Dto.AcaoDTO;
-import br.fixforme.web.Dto.AvaliarPaginaDTO;
-import br.fixforme.web.Dto.EnviarAvaliacaoReq;
-import br.fixforme.web.Dto.IdDTO;
-import br.fixforme.web.Dto.MeusServicosDTO;
-import br.fixforme.web.Dto.MotivoReq;
-import br.fixforme.web.Dto.NovoPedidoReq;
-import br.fixforme.web.Dto.PassoDTO;
-import br.fixforme.web.Dto.PessoaDTO;
-import br.fixforme.web.Dto.RecebidosDTO;
-import br.fixforme.web.Dto.ServicoDetalheDTO;
-import br.fixforme.web.Dto.ServicoItemDTO;
+import br.fixforme.dto.Dto.AcaoDTO;
+import br.fixforme.dto.Dto.AvaliarPaginaDTO;
+import br.fixforme.dto.Dto.EnviarAvaliacaoReq;
+import br.fixforme.dto.Dto.IdDTO;
+import br.fixforme.dto.Dto.MeusServicosDTO;
+import br.fixforme.dto.Dto.MotivoReq;
+import br.fixforme.dto.Dto.NovoPedidoReq;
+import br.fixforme.dto.Dto.PassoDTO;
+import br.fixforme.dto.Dto.PessoaDTO;
+import br.fixforme.dto.Dto.RecebidosDTO;
+import br.fixforme.dto.Dto.ServicoDetalheDTO;
+import br.fixforme.dto.Dto.ServicoItemDTO;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
@@ -98,7 +98,7 @@ public class ServicoService {
     // ================================================================ listas
 
     public MeusServicosDTO meus(Usuario eu) {
-        List<Servico> meus = banco.servicos.stream().filter(s -> s.contratanteId == eu.id)
+        List<Servico> meus = banco.servicos.stream().filter(s -> s.ehContratante(eu))
                 .sorted(Comparator.comparing((Servico s) -> s.criadoEm).reversed()).toList();
         return new MeusServicosDTO(
                 item(meus, eu, Estado.AGUARDANDO_ACEITE, Estado.EM_ANDAMENTO),
@@ -118,8 +118,8 @@ public class ServicoService {
     private List<ServicoItemDTO> item(List<Servico> servicos, Usuario eu, Estado... estados) {
         List<Estado> aceitos = List.of(estados);
         return servicos.stream().filter(s -> aceitos.contains(s.estado)).map(s -> {
-            boolean souContratante = s.contratanteId == eu.id;
-            Usuario outro = banco.usuario(souContratante ? s.prestadorId : s.contratanteId);
+            boolean souContratante = s.ehContratante(eu);
+            Usuario outro = banco.usuario(s.outroLado(eu));
             String legenda = souContratante ? outro.nome : outro.nome + " · pedido " + quando(s.criadoEm);
             return new ServicoItemDTO(s.id, Formatos.titulo(s.descricao), legenda, Formatos.iniciais(outro.nome),
                     outro.corFoto, selo(s, eu), tipoDoSelo(s, eu), conversaDe(s).id, acoes(s, eu));
@@ -135,12 +135,12 @@ public class ServicoService {
 
     public ServicoDetalheDTO detalhe(Usuario eu, long id) {
         Servico s = exigirParticipante(eu, id);
-        boolean souContratante = s.contratanteId == eu.id;
-        Usuario outro = banco.usuario(souContratante ? s.prestadorId : s.contratanteId);
+        boolean souContratante = s.ehContratante(eu);
+        Usuario outro = banco.usuario(s.outroLado(eu));
         Conversa c = conversas.obterOuCriar(s.contratanteId, s.prestadorId);
         double notaOutro = souContratante ? reputacao.notaComoPrestador(outro) : reputacao.notaComoContratante(outro);
         String papel = souContratante ? String.join(", ", outro.categorias) : "Cliente";
-        boolean jaAvaliou = souContratante ? s.avaliadoPeloContratante : s.avaliadoPeloPrestador;
+        boolean jaAvaliou = s.jaAvaliou(eu);
         boolean podeAvaliar = s.estado == Estado.FINALIZADO && !jaAvaliou;
         String textoAvaliacao = podeAvaliar ? "Você já pode avaliar."
                 : jaAvaliou ? "Você já avaliou este serviço."
@@ -150,10 +150,11 @@ public class ServicoService {
         return new ServicoDetalheDTO(s.id, Formatos.titulo(s.descricao), s.descricao, selo(s, eu), tipoDoSelo(s, eu),
                 Formatos.data(s.criadoEm), s.endereco + " · " + s.cidade,
                 new PessoaDTO(outro.id, outro.nome, Formatos.iniciais(outro.nome), outro.corFoto, papel), notaOutro,
-                c.id, passos(s, souContratante, outro), acoes(s, eu), souContratante, podeAvaliar, textoAvaliacao);
+                c.id, passos(s, eu, outro), acoes(s, eu), souContratante, podeAvaliar, textoAvaliacao);
     }
 
-    private List<PassoDTO> passos(Servico s, boolean souContratante, Usuario outro) {
+    private List<PassoDTO> passos(Servico s, Usuario eu, Usuario outro) {
+        boolean souContratante = s.ehContratante(eu);
         List<PassoDTO> l = new ArrayList<>();
         l.add(new PassoDTO("ok", souContratante ? "Pedido enviado" : "Pedido recebido", Formatos.data(s.criadoEm)));
 
@@ -165,8 +166,8 @@ public class ServicoService {
         }
 
         boolean aceito = s.aceitoEm != null;
-        boolean euConcluiu = souContratante ? s.concluidoPeloContratante : s.concluidoPeloPrestador;
-        boolean outroConcluiu = souContratante ? s.concluidoPeloPrestador : s.concluidoPeloContratante;
+        boolean euConcluiu = s.jaConcluiu(eu);
+        boolean outroConcluiu = s.jaConcluiu(outro);
         String primeiroNome = outro.nome.split(" ")[0];
 
         l.add(aceito
@@ -218,7 +219,7 @@ public class ServicoService {
     public void cancelar(Usuario eu, long id, MotivoReq r) {
         Servico s = exigirParticipante(eu, id);
         boolean podeCancelar = s.estado == Estado.EM_ANDAMENTO
-                || (s.estado == Estado.AGUARDANDO_ACEITE && s.contratanteId == eu.id);
+                || (s.estado == Estado.AGUARDANDO_ACEITE && s.ehContratante(eu));
         if (!podeCancelar) throw new RegraDeNegocioException("Este serviço não pode mais ser cancelado.");
         encerrar(s, eu, Estado.CANCELADO, r);
         conversas.aviso(conversaDe(s), eu.nome + " cancelou o serviço “" + Formatos.titulo(s.descricao) + "”");
@@ -229,11 +230,10 @@ public class ServicoService {
     public void concluir(Usuario eu, long id) {
         Servico s = exigirParticipante(eu, id);
         if (s.estado != Estado.EM_ANDAMENTO) throw new RegraDeNegocioException("Só dá para concluir um serviço em andamento.");
-        boolean souContratante = s.contratanteId == eu.id;
-        if (souContratante ? s.concluidoPeloContratante : s.concluidoPeloPrestador) {
+        if (s.jaConcluiu(eu)) {
             throw new RegraDeNegocioException("Você já confirmou a conclusão. Falta a outra pessoa confirmar.");
         }
-        if (souContratante) s.concluidoPeloContratante = true; else s.concluidoPeloPrestador = true;
+        s.marcarConcluido(eu);
         boolean finalizado = s.concluidoPeloContratante && s.concluidoPeloPrestador;
         if (finalizado) s.estado = Estado.FINALIZADO;
         banco.atualizar(s);
@@ -257,24 +257,24 @@ public class ServicoService {
 
     public AvaliarPaginaDTO paginaDeAvaliacao(Usuario eu, long id) {
         Servico s = exigirParticipante(eu, id);
-        boolean souContratante = s.contratanteId == eu.id;
-        Usuario alvo = banco.usuario(souContratante ? s.prestadorId : s.contratanteId);
+        boolean souContratante = s.ehContratante(eu);
+        Usuario alvo = banco.usuario(s.outroLado(eu));
         String papel = souContratante ? String.join(", ", alvo.categorias) : "Cliente";
         String aviso = souContratante
                 ? "Você só pode avaliar depois que os dois lados confirmaram a conclusão do serviço. Sua nota influencia a reputação do prestador."
                 : "Sua avaliação ficará visível apenas para outros prestadores, para que saibam como foi trabalhar com este cliente.";
         String bloqueio = "";
         if (s.estado != Estado.FINALIZADO) bloqueio = "Você só pode avaliar depois que os dois lados confirmarem a conclusão do serviço.";
-        else if (souContratante ? s.avaliadoPeloContratante : s.avaliadoPeloPrestador) bloqueio = "Você já avaliou este serviço.";
+        else if (s.jaAvaliou(eu)) bloqueio = "Você já avaliou este serviço.";
         return new AvaliarPaginaDTO(new PessoaDTO(alvo.id, alvo.nome, Formatos.iniciais(alvo.nome), alvo.corFoto, papel),
                 Formatos.titulo(s.descricao), aviso, bloqueio.isEmpty(), bloqueio);
     }
 
     public void avaliar(Usuario eu, long id, EnviarAvaliacaoReq r) {
         Servico s = exigirParticipante(eu, id);
-        boolean souContratante = s.contratanteId == eu.id;
+        boolean souContratante = s.ehContratante(eu);
         if (s.estado != Estado.FINALIZADO) throw new RegraDeNegocioException("Você só pode avaliar depois que os dois lados confirmarem a conclusão.");
-        if (souContratante ? s.avaliadoPeloContratante : s.avaliadoPeloPrestador) throw new RegraDeNegocioException("Você já avaliou este serviço.");
+        if (s.jaAvaliou(eu)) throw new RegraDeNegocioException("Você já avaliou este serviço.");
         if (r.nota() < 1 || r.nota() > 5) throw new RegraDeNegocioException("Escolha uma nota de 1 a 5 estrelas.");
         if (r.comentario() != null && r.comentario().length() > 1000) throw new RegraDeNegocioException("O comentário é muito longo.");
 
@@ -282,13 +282,13 @@ public class ServicoService {
         a.id = banco.proximoId();
         a.servicoId = s.id;
         a.autorId = eu.id;
-        a.alvoId = souContratante ? s.prestadorId : s.contratanteId;
+        a.alvoId = s.outroLado(eu);
         a.alvoComoPrestador = souContratante;      // o contratante avalia o PRESTADOR; o prestador avalia o CLIENTE
         a.nota = r.nota();
         a.comentario = Formatos.vazio(r.comentario()) ? "" : r.comentario().strip();
         a.data = LocalDateTime.now();
         banco.inserir(a);
-        if (souContratante) s.avaliadoPeloContratante = true; else s.avaliadoPeloPrestador = true;
+        s.marcarAvaliado(eu);
         banco.atualizar(s);
     }
 
@@ -296,7 +296,7 @@ public class ServicoService {
 
     /** Quais botões a pessoa vê neste serviço. Fica aqui para a tela não repetir a regra. */
     List<AcaoDTO> acoes(Servico s, Usuario eu) {
-        boolean souContratante = s.contratanteId == eu.id;
+        boolean souContratante = s.ehContratante(eu);
         List<AcaoDTO> l = new ArrayList<>();
         switch (s.estado) {
             case AGUARDANDO_ACEITE -> {
@@ -309,12 +309,12 @@ public class ServicoService {
             }
             case EM_ANDAMENTO -> {
                 l.add(new AcaoDTO("conversar", "Conversar"));
-                boolean jaConcluiu = souContratante ? s.concluidoPeloContratante : s.concluidoPeloPrestador;
+                boolean jaConcluiu = s.jaConcluiu(eu);
                 if (!jaConcluiu) l.add(new AcaoDTO("concluir", "Concluir"));
                 l.add(new AcaoDTO("cancelar", "Cancelar"));
             }
             case FINALIZADO -> {
-                boolean jaAvaliou = souContratante ? s.avaliadoPeloContratante : s.avaliadoPeloPrestador;
+                boolean jaAvaliou = s.jaAvaliou(eu);
                 l.add(jaAvaliou ? new AcaoDTO("avaliado", "Avaliado")
                         : new AcaoDTO("avaliar", souContratante ? "Avaliar prestador" : "Avaliar cliente"));
             }
@@ -324,7 +324,7 @@ public class ServicoService {
     }
 
     private String selo(Servico s, Usuario eu) {
-        boolean souContratante = s.contratanteId == eu.id;
+        boolean souContratante = s.ehContratante(eu);
         return switch (s.estado) {
             case AGUARDANDO_ACEITE -> souContratante ? "Aguardando aceite" : "Aguardando você";
             case EM_ANDAMENTO -> "Em andamento";
@@ -367,8 +367,8 @@ public class ServicoService {
 
     /** Notifica a outra pessoa, na área certa (contratar ou prestação) e com o link da tela dela. */
     private void avisarOutro(Servico s, Usuario eu, String icone, String texto) {
-        boolean souContratante = s.contratanteId == eu.id;
-        long destino = souContratante ? s.prestadorId : s.contratanteId;
+        boolean souContratante = s.ehContratante(eu);
+        long destino = s.outroLado(eu);
         String area = souContratante ? "prestacao" : "contratar";
         String link = (souContratante ? "prestador-servico-detalhe.html" : "cliente-servico-detalhe.html") + "?id=" + s.id;
         notificacoes.criar(destino, area, icone, eu.nome, texto, link);

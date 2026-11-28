@@ -1,0 +1,363 @@
+/* Estilos de telas específicas: notificações, chat, métricas, planos, login/cadastro e índice do protótipo. */
+
+/* ---------- notificações ---------- */
+.notif {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--linha);
+  text-decoration: none;
+  color: inherit;
+}
+
+.notif:last-child {
+  border-bottom: 0;
+}
+
+.notif.novo {
+  background: linear-gradient(90deg,var(--verde-claro),transparent);
+}
+
+.notif .ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  color: var(--verde);
+  flex: none;
+}
+
+.notif time {
+  font-size: 13px;
+  color: var(--mudo);
+}
+
+.notif .pt {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--roxo);
+  margin-top: 8px;
+  margin-left: auto;
+  flex: none;
+}
+
+/* ---------- chat ---------- */
+.chat {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: calc(100vh - 150px);
+  min-height: 560px;
+  background: #fff;
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.inbox {
+  border-right: 1px solid var(--linha);
+  overflow: auto;
+}
+
+.inbox h2 {
+  padding: 18px 18px 8px;
+  margin: 0;
+  font-size: 18px;
+}
+
+.conv {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--linha);
+  text-decoration: none;
+  color: inherit;
+}
+
+.conv.on {
+  background: var(--verde-claro);
+}
+
+.conv small {
+  display: block;
+  color: var(--mudo);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.conv .n {
+  margin-left: auto;
+  background: var(--roxo);
+  color: #fff;
+  border-radius: 30px;
+  font: 700 12px var(--titulo);
+  padding: 2px 8px;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.thread-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.msgs {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #faf9fc;
+}
+
+.msg {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  border: 1px solid var(--linha);
+}
+
+.msg.me {
+  align-self: flex-end;
+  background: var(--verde);
+  color: #fff;
+  border: 0;
+  border-radius: 16px 16px 4px 16px;
+}
+
+.msg time {
+  display: block;
+  font-size: 11px;
+  opacity: .7;
+  margin-top: 2px;
+}
+
+.sys {
+  align-self: center;
+  font-size: 13px;
+  color: var(--mudo);
+  background: #ececf0;
+  padding: 4px 14px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.compose {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--linha);
+}
+
+.compose input {
+  flex: 1;
+  border: 1px solid var(--linha);
+  border-radius: 30px;
+  padding: 12px 18px;
+  font: inherit;
+}
+
+/* ---------- métricas ---------- */
+.kpi b {
+  display: block;
+  font: 700 34px var(--titulo);
+}
+
+.kpi small {
+  color: var(--mudo);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 190px;
+  border-bottom: 2px solid var(--linha);
+  padding-top: 10px;
+}
+
+.bars i {
+  flex: 1;
+  height: var(--h);
+  background: linear-gradient(var(--roxo),var(--roxo-esc));
+  border-radius: 5px 5px 0 0;
+  min-width: 3px;
+}
+
+.bars.verde i {
+  background: linear-gradient(#5fb43f,var(--verde));
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mudo);
+  margin-top: 6px;
+}
+
+.lock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 2px dashed var(--linha);
+  border-radius: var(--raio);
+  padding: 22px;
+  color: var(--mudo);
+}
+
+/* ---------- planos ---------- */
+.plano-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  border: 2px solid transparent;
+}
+
+.plano-card.atual {
+  border-color: var(--verde);
+}
+
+.plano-card .preco {
+  font: 700 30px var(--titulo);
+}
+
+.plano-card .preco small {
+  font: 400 14px var(--fonte);
+  color: var(--mudo);
+}
+
+.plano-card ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+  flex: 1;
+}
+
+.plano-card li {
+  margin-bottom: 6px;
+}
+
+.faixa {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  background: var(--verde);
+  color: #fff;
+  font: 700 12px var(--titulo);
+  padding: 4px 12px;
+  border-radius: 30px;
+}
+
+/* ---------- login / cadastro ---------- */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #fff;
+}
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 64px;
+  background: linear-gradient(160deg,#f2fbee,#f7eaf6);
+}
+
+.auth-brand h1 {
+  font-size: 34px;
+  max-width: 480px;
+}
+
+.auth-brand .logo b {
+  font-size: 34px;
+}
+
+.auth-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.escolha {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+  padding: 36px 24px;
+  transition: transform .15s;
+}
+
+.escolha:hover {
+  transform: translateY(-3px);
+}
+
+.escolha .ic-big {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+/* ---------- índice do protótipo ---------- */
+.mapa a.item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.mapa a.item:last-child {
+  border-bottom: 0;
+}
+
+.mapa a.item:hover strong {
+  color: var(--roxo);
+}
+
+.mapa .hs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.mapa .hs span {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+

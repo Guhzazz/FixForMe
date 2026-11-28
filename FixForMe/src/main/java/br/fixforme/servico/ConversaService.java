@@ -4,15 +4,15 @@ import br.fixforme.comum.Excecoes.NaoEncontradoException;
 import br.fixforme.comum.Excecoes.ProibidoException;
 import br.fixforme.comum.Excecoes.RegraDeNegocioException;
 import br.fixforme.comum.Formatos;
-import br.fixforme.modelo.Banco;
+import br.fixforme.dados.Banco;
 import br.fixforme.modelo.Conversa;
 import br.fixforme.modelo.Mensagem;
 import br.fixforme.modelo.Usuario;
-import br.fixforme.web.Dto.ConversaDTO;
-import br.fixforme.web.Dto.ConversaItemDTO;
-import br.fixforme.web.Dto.IdDTO;
-import br.fixforme.web.Dto.MensagemDTO;
-import br.fixforme.web.Dto.PessoaDTO;
+import br.fixforme.dto.Dto.ConversaDTO;
+import br.fixforme.dto.Dto.ConversaItemDTO;
+import br.fixforme.dto.Dto.IdDTO;
+import br.fixforme.dto.Dto.MensagemDTO;
+import br.fixforme.dto.Dto.PessoaDTO;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
@@ -67,7 +67,7 @@ public class ConversaService {
     public List<ConversaItemDTO> listar(Usuario eu, String area) {
         boolean prestacao = "prestacao".equals(area);
         return banco.conversas.stream()
-                .filter(c -> prestacao ? c.prestadorId == eu.id : c.contratanteId == eu.id)
+                .filter(c -> prestacao ? c.prestadorId == eu.id : c.ehContratante(eu))
                 .sorted(Comparator.comparing((Conversa c) -> ultimoInstante(c)).reversed())
                 .map(c -> {
                     Usuario outro = banco.usuario(prestacao ? c.contratanteId : c.prestadorId);
@@ -83,13 +83,13 @@ public class ConversaService {
         banco.mensagens.stream()
                 .filter(m -> m.conversaId == c.id && m.autorId != eu.id && m.autorId != 0 && !m.lida)
                 .forEach(m -> { m.lida = true; banco.atualizar(m); });
-        String paginaDaConversa = (c.contratanteId == eu.id ? "mensagens-cliente.html" : "mensagens-prestador.html") + "?id=" + c.id;
+        String paginaDaConversa = (c.ehContratante(eu) ? "mensagens-cliente.html" : "mensagens-prestador.html") + "?id=" + c.id;
         banco.notificacoes.stream()
                 .filter(n -> n.usuarioId == eu.id && n.link.equals(paginaDaConversa) && !n.lida)
                 .forEach(n -> { n.lida = true; banco.atualizar(n); });
 
-        boolean souContratante = c.contratanteId == eu.id;
-        Usuario outro = banco.usuario(souContratante ? c.prestadorId : c.contratanteId);
+        boolean souContratante = c.ehContratante(eu);
+        Usuario outro = banco.usuario(c.outroLado(eu));
         String papel = souContratante ? String.join(", ", outro.categorias) : "Cliente";
         List<MensagemDTO> lista = banco.mensagens.stream()
                 .filter(m -> m.conversaId == c.id)
@@ -108,8 +108,8 @@ public class ConversaService {
         adicionar(c, eu.id, texto.strip(), false);
 
         // avisa a outra pessoa (um aviso só enquanto ela não ler)
-        boolean souContratante = c.contratanteId == eu.id;
-        long destinatario = souContratante ? c.prestadorId : c.contratanteId;
+        boolean souContratante = c.ehContratante(eu);
+        long destinatario = c.outroLado(eu);
         String area = souContratante ? "prestacao" : "contratar";
         String link = (souContratante ? "mensagens-prestador.html" : "mensagens-cliente.html") + "?id=" + c.id;
         boolean jaAvisado = banco.notificacoes.stream()

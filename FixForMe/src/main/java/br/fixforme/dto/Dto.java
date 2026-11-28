@@ -1,4 +1,4 @@
-package br.fixforme.web;
+package br.fixforme.dto;
 
 import java.util.List;
 

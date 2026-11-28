@@ -1,0 +1,214 @@
+/* Responsivo e ajustes do sistema dinâmico. Fica por último porque sobrescreve as regras anteriores. */
+
+/* ---------- responsivo ---------- */
+@media (max-width:900px) {
+  .g3,
+  .g4 {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .split,
+  .split.r {
+    grid-template-columns: 1fr;
+  }
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    padding: 32px 24px;
+  }
+  .chat {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .inbox {
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+    max-height: 260px;
+  }
+  .msgs {
+    min-height: 360px;
+  }
+}
+
+@media (max-width:1040px) {
+  .topbar-in {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 16px;
+  }
+  .nav {
+    order: 3;
+    flex: 0 0 100%;
+    margin: 0;
+    overflow-x: auto;
+  }
+  .nav a.on::after {
+    bottom: -2px;
+  }
+  .top-right {
+    margin-left: auto;
+  }
+}
+
+@media (max-width:600px) {
+  .g2,
+  .g3,
+  .g4,
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    padding: 20px 16px 48px;
+  }
+  .srv {
+    grid-template-columns: 64px 1fr;
+  }
+  .srv .lado {
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .perfil-h {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .msg {
+    max-width: 88%;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .seg {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .seg>label,
+  .seg.opt span {
+    padding: 8px 12px;
+  }
+}
+
+/* etiqueta na lista de conversas (tipo da conversa) */
+.conv .etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+/* menu único que alterna entre "Prestação" e "Contratar" (só CSS, via radio escondido) */
+.nav.faixa-contratar,
+.nav.faixa-prestacao {
+  display: none;
+}
+
+.topbar-in[data-modo="contratar"] .faixa-contratar {
+  display: flex;
+}
+
+.topbar-in[data-modo="prestacao"] .faixa-prestacao {
+  display: flex;
+}
+
+/* ---------- peças usadas só pelo sistema dinâmico ---------- */
+[hidden] {
+  display: none!important;
+}
+
+.sucesso {
+  background: #e8f5e3;
+  color: #2f6b1b;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.vazio {
+  color: var(--mudo);
+}
+
+.painel .vazio {
+  color: rgba(255,255,255,.75);
+}
+
+.seg>button {
+  display: block;
+  padding: 8px 18px;
+  border: 0;
+  background: none;
+  border-radius: 11px;
+  font: 600 14px var(--titulo);
+  cursor: pointer;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.seg>button[aria-selected="true"] {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+
+a[aria-disabled="true"] {
+  opacity: .5;
+  pointer-events: none;
+}
+
+button.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.nav button.btn {
+  border: 0;
+  cursor: pointer;
+}
+
+/* telas médias: menu mais compacto para caber o menu do prestador (5 itens + botão) */
+@media (max-width:1180px) {
+  .topbar-in {
+    gap: 10px;
+  }
+  .nav {
+    margin-left: 0;
+  }
+  .nav a {
+    padding: 10px 8px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .nav .btn {
+    margin-left: 4px;
+  }
+}
+
+/* chat: a altura é fixa; só a lista de mensagens rola (o campo de texto fica sempre embaixo) */
+.chat {
+  grid-template-rows: minmax(0,1fr);
+}
+
+.thread {
+  min-height: 0;
+}
+
+.inbox {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.msgs {
+  min-height: 0;
+}
+
+@media (max-width:860px) {
+  .chat {
+    grid-template-rows: none;
+  }
+  .msgs {
+    flex: none;
+    height: 55vh;
+    min-height: 300px;
+  }
+}

@@ -2,10 +2,10 @@ package br.fixforme.servico;
 
 import br.fixforme.comum.Excecoes.RegraDeNegocioException;
 import br.fixforme.comum.Formatos;
-import br.fixforme.modelo.Banco;
+import br.fixforme.dados.Banco;
 import br.fixforme.modelo.Denuncia;
 import br.fixforme.modelo.Usuario;
-import br.fixforme.web.Dto.DenunciaReq;
+import br.fixforme.dto.Dto.DenunciaReq;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.stereotype.Service;

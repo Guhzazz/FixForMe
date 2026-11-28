@@ -2,10 +2,10 @@ package br.fixforme.servico;
 
 import br.fixforme.comum.Formatos;
 import br.fixforme.modelo.Avaliacao;
-import br.fixforme.modelo.Banco;
+import br.fixforme.dados.Banco;
 import br.fixforme.modelo.Servico;
 import br.fixforme.modelo.Usuario;
-import br.fixforme.web.Dto.AvaliacaoDTO;
+import br.fixforme.dto.Dto.AvaliacaoDTO;
 import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;

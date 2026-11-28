@@ -1,6 +1,6 @@
-package Dao;
+package br.fixforme.dados.dao;
 
-import Conexao.Conexao;
+import br.fixforme.dados.Conexao;
 import br.fixforme.modelo.Denuncia;
 import java.sql.*;
 import java.util.ArrayList;

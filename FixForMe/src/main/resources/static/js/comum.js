@@ -10,6 +10,21 @@ export function parametro(nome) {
 }
 
 /**
+ * Telas usadas pelos dois lados (mensagens, notificações, denúncia): um só HTML, servido com dois nomes
+ * (ver WebConfig.java). O nome com "prestador" é o lado da prestação. Preenche o cabeçalho e devolve
+ * "contratar" ou "prestacao". Chame ANTES de iniciarPagina (que monta o cabeçalho).
+ * @param {string} ativoContratar  item do menu destacado no lado contratar
+ * @param {string} ativoPrestacao  item do menu destacado no lado prestação
+ */
+export function ladoDaTela(ativoContratar, ativoPrestacao) {
+  const area = location.pathname.includes("prestador") ? "prestacao" : "contratar";
+  const cab = document.getElementById("cabecalho");
+  cab.dataset.area = area;
+  cab.dataset.ativo = area === "prestacao" ? ativoPrestacao : ativoContratar;
+  return area;
+}
+
+/**
  * Chamada no começo de TODA tela logada: descobre quem está logado, monta o cabeçalho
  * e leva ao login se não houver sessão. Devolve os dados da sessão.
  * @param {object} [opcoes]  { prestador: true } -> só prestadores podem ver a tela

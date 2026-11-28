@@ -1,10 +1,10 @@
-// notificacoes.js - telas notificacoes-cliente.html e notificacoes-prestador.html (<body data-area="contratar|prestacao">).
+// notificacoes.js - telas notificacoes-cliente.html e notificacoes-prestador.html (o mesmo HTML: notificacoes.html).
 // Clicar numa notificação marca como lida e leva para a tela do assunto.
 
 import { enviar, pedir } from "./api.js";
-import { clonar, campo, iniciarPagina, mostrarErro } from "./comum.js";
+import { clonar, campo, iniciarPagina, ladoDaTela, mostrarErro } from "./comum.js";
 
-const area = document.body.dataset.area;
+const area = ladoDaTela("notificacoes-cliente.html", "notificacoes-prestador.html");
 await iniciarPagina({ prestador: area === "prestacao" });
 
 const lista = document.getElementById("lista");

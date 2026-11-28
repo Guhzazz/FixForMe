@@ -2,7 +2,7 @@ package br.fixforme.web;
 
 import br.fixforme.comum.Excecoes.NaoAutenticadoException;
 import br.fixforme.comum.Excecoes.ProibidoException;
-import br.fixforme.modelo.Banco;
+import br.fixforme.dados.Banco;
 import br.fixforme.modelo.Usuario;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Component;

@@ -1,10 +1,10 @@
-// denunciar.js - telas denunciar.html e prestador-denunciar.html (?alvo=ID da pessoa denunciada).
-// <body data-papel="contratante|prestador"> define para onde voltar e quem aparece no cartão.
+// denunciar.js - telas denunciar.html e prestador-denunciar.html (o mesmo HTML) (?alvo=ID da pessoa denunciada).
+// O lado (contratante ou prestador) vem do nome da página e define para onde voltar e quem aparece no cartão.
 
 import { enviar, pedir } from "./api.js";
-import { campo, comBotaoTravado, esconder, foto, iniciarPagina, lerFormulario, mostrarErro, parametro } from "./comum.js";
+import { campo, comBotaoTravado, esconder, foto, iniciarPagina, ladoDaTela, lerFormulario, mostrarErro, parametro } from "./comum.js";
 
-const papel = document.body.dataset.papel;
+const papel = ladoDaTela("cliente-inicio.html", "prestador-pedidos.html") === "prestacao" ? "prestador" : "contratante";
 await iniciarPagina({ prestador: papel === "prestador" });
 
 const alvoId = parametro("alvo");

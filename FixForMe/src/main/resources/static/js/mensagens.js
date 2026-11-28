@@ -1,12 +1,12 @@
-// mensagens.js - telas mensagens-cliente.html e mensagens-prestador.html (<body data-area="contratar|prestacao">).
+// mensagens.js - telas mensagens-cliente.html e mensagens-prestador.html (o mesmo HTML: mensagens.html).
 // Esquerda: lista de conversas. Direita: a conversa aberta (?id=...).
 // Não existe "tempo real" simples sem WebSocket, então a tela PERGUNTA ao servidor de 3 em 3 segundos (polling)
 // e só redesenha as mensagens se algo mudou.
 
 import { enviar, pedir } from "./api.js";
-import { clonar, campo, foto, iniciarPagina, mostrarErro, esconder, parametro } from "./comum.js";
+import { clonar, campo, foto, iniciarPagina, ladoDaTela, mostrarErro, esconder, parametro } from "./comum.js";
 
-const area = document.body.dataset.area;
+const area = ladoDaTela("mensagens-cliente.html", "mensagens-prestador.html");
 await iniciarPagina({ prestador: area === "prestacao" });
 
 let idAberto = parametro("id"); // sem ?id= a primeira conversa da lista é aberta sozinha

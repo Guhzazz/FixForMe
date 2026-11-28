@@ -10,14 +10,16 @@
     <link rel="stylesheet" href="css/icones.css">
     <link rel="stylesheet" href="css/style.css">
   </head>
-  <body data-area="contratar">
+  <body>
     <!--
       CABEÇALHO: fica vazio no HTML. O JavaScript (js/cabecalho.js) monta o menu conforme quem está logado:
       - contratante comum: menu do contratante + botão "Tornar-se prestador";
       - prestador: um único menu que alterna entre "Prestação" e "Contratar".
       data-area diz de que lado a tela é (contratar | prestacao) e data-ativo qual item do menu fica destacado.
     -->
-    <header class="topbar" id="cabecalho" data-area="contratar" data-ativo="mensagens-cliente.html"></header>
+    <!-- tela dos dois lados: o servidor entrega este arquivo também como outro nome (ver WebConfig.java),
+         e o JavaScript preenche data-area e data-ativo pelo nome da página (ladoDaTela, em comum.js). -->
+    <header class="topbar" id="cabecalho"></header>
     <main class="wrap">
       <p class="aviso" id="erro" role="alert" hidden></p>
       <div class="chat">

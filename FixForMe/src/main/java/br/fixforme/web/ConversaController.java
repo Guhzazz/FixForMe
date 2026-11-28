@@ -2,12 +2,12 @@ package br.fixforme.web;
 
 import br.fixforme.servico.ConversaService;
 import br.fixforme.servico.NotificacaoService;
-import br.fixforme.web.Dto.AbrirConversaReq;
-import br.fixforme.web.Dto.ConversaDTO;
-import br.fixforme.web.Dto.ConversaItemDTO;
-import br.fixforme.web.Dto.EnviarMensagemReq;
-import br.fixforme.web.Dto.IdDTO;
-import br.fixforme.web.Dto.NotificacaoDTO;
+import br.fixforme.dto.Dto.AbrirConversaReq;
+import br.fixforme.dto.Dto.ConversaDTO;
+import br.fixforme.dto.Dto.ConversaItemDTO;
+import br.fixforme.dto.Dto.EnviarMensagemReq;
+import br.fixforme.dto.Dto.IdDTO;
+import br.fixforme.dto.Dto.NotificacaoDTO;
 import jakarta.servlet.http.HttpSession;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
